@@ -6,13 +6,13 @@ import { FAQS } from '../../data/defaultContent';
 <AdminLayout title="Kelola FAQ">
   <div class="space-y-6 text-left">
     
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#163832]">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
       <div>
-        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-white flex items-center gap-2.5">
-          <i class="fas fa-question-circle text-[#DAF1DE]"></i>
+        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-slate-900 flex items-center gap-2.5">
+          <i class="fas fa-question-circle text-[#0A3832]"></i>
           <span>KELOLA PERTANYAAN (FAQ)</span>
         </h1>
-        <p class="text-xs text-[#8EB69B] mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           Pertanyaan dan jawaban resmi seputar layanan outbound di Batu & Malang (PRD Section 11.12).
         </p>
       </div>
@@ -20,9 +20,10 @@ import { FAQS } from '../../data/defaultContent';
       <button
         id="add-faq-btn"
         type="button"
-        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#DAF1DE] hover:bg-white text-[#051F20] font-bold text-xs uppercase tracking-wider shadow-glow-mint transition-all"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all hover:scale-105 cursor-pointer"
       >
-        <span>+ Tambah FAQ</span>
+        <i class="fas fa-plus text-white"></i>
+        <span>Tambah FAQ</span>
       </button>
     </div>
 
@@ -70,8 +71,11 @@ import { FAQS } from '../../data/defaultContent';
           </div>
 
           <div class="flex items-center justify-end gap-3 pt-3 border-t border-[#235347]">
-            <button type="button" id="cancel-faq-btn" class="px-4 py-2 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#8EB69B] border border-[#235347] text-xs font-bold">Batal</button>
-            <button type="submit" class="px-5 py-2 rounded bg-[#DAF1DE] hover:bg-white text-[#051F20] font-bold text-xs uppercase shadow-glow-mint">Simpan FAQ</button>
+            <button type="button" id="cancel-faq-btn" class="px-4 py-2 rounded-xl bg-[#0B2B26] hover:bg-[#163832] text-[#8EB69B] border border-[#235347] text-xs font-bold">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase shadow-md cursor-pointer flex items-center gap-1.5">
+              <i class="fas fa-save text-white"></i>
+              <span class="text-white">Simpan FAQ</span>
+            </button>
           </div>
         </form>
       </div>
@@ -109,15 +113,15 @@ import { FAQS } from '../../data/defaultContent';
       const list = getFaqs();
 
       tbody.innerHTML = list.map((item: any, idx: number) => `
-        <tr class="hover:bg-[#163832]/50 transition-colors">
-          <td class="py-3 px-4 font-bold text-[#DAF1DE]">${idx + 1}</td>
-          <td class="py-3 px-4 font-bold text-white max-w-xs">${item.question}</td>
-          <td class="py-3 px-4 text-[#DAF1DE]/80 leading-relaxed max-w-md">${item.answer}</td>
-          <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
-            <button class="edit-f-btn px-2.5 py-1 rounded bg-[#163832] hover:bg-[#235347] text-[#DAF1DE] text-[10px] font-bold border border-[#235347]" data-idx="${idx}">
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="py-3.5 px-4 font-bold text-slate-500">${idx + 1}</td>
+          <td class="py-3.5 px-4 font-bold text-slate-900 max-w-xs">${item.question}</td>
+          <td class="py-3.5 px-4 text-slate-600 leading-relaxed max-w-md">${item.answer}</td>
+          <td class="py-3.5 px-4 text-right space-x-2 whitespace-nowrap">
+            <button class="edit-f-btn px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 text-xs font-semibold border border-slate-200 shadow-xs transition-colors cursor-pointer" data-idx="${idx}">
               Edit
             </button>
-            <button class="del-f-btn px-2.5 py-1 rounded bg-[#051F20] hover:bg-rose-950 text-rose-300 text-[10px] border border-[#235347]" data-idx="${idx}">
+            <button class="del-f-btn px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 text-xs font-semibold border border-rose-200 transition-colors shadow-xs cursor-pointer" data-idx="${idx}">
               Hapus
             </button>
           </td>
@@ -139,14 +143,25 @@ import { FAQS } from '../../data/defaultContent';
 
       document.querySelectorAll<HTMLButtonElement>('.del-f-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
-          if (confirm('Hapus pertanyaan FAQ ini?')) {
-            const idx = Number(btn.dataset.idx);
-            const targetQ = list[idx]?.question;
+          const idx = Number(btn.dataset.idx);
+          const target = list[idx];
+          const confirmed = await (window as any).showAdminConfirm?.({
+            title: 'Hapus FAQ',
+            message: `Apakah Anda yakin ingin menghapus pertanyaan FAQ "${target?.question || 'ini'}"? Tindakan ini tidak dapat dibatalkan.`,
+            type: 'delete',
+            confirmText: 'Ya, Hapus FAQ'
+          });
+          if (confirmed !== false) {
+            const targetQ = target?.question;
             list.splice(idx, 1);
             saveFaqs(list);
             if (targetQ) {
               await deleteFaqFromSupabase(targetQ);
             }
+            (window as any).showAdminNotification?.(
+              'FAQ Dihapus',
+              'Pertanyaan FAQ berhasil dihapus dari sistem.'
+            );
           }
         });
       });
@@ -168,6 +183,17 @@ import { FAQS } from '../../data/defaultContent';
       const list = getFaqs();
       const idx = Number((document.getElementById('faq-idx') as HTMLInputElement).value);
       const question = (document.getElementById('f-question') as HTMLInputElement).value;
+
+      const confirmed = await (window as any).showAdminConfirm?.({
+        title: idx >= 0 ? 'Konfirmasi Simpan FAQ' : 'Konfirmasi Tambah FAQ',
+        message: idx >= 0 
+          ? `Apakah Anda yakin ingin menyimpan perubahan pada pertanyaan FAQ ini?`
+          : `Apakah Anda yakin ingin menambahkan pertanyaan FAQ baru ini?`,
+        type: 'save',
+        confirmText: idx >= 0 ? 'Ya, Simpan Perubahan' : 'Ya, Tambah FAQ'
+      });
+      if (confirmed === false) return;
+
       const answer = (document.getElementById('f-answer') as HTMLTextAreaElement).value;
 
       let savedItem: any;
@@ -196,6 +222,11 @@ import { FAQS } from '../../data/defaultContent';
         alertBox.textContent = '✓ Data FAQ berhasil disimpan ke Front-End & Supabase!';
         setTimeout(() => alertBox.classList.add('hidden'), 2500);
       }
+
+      (window as any).showAdminNotification?.(
+        'FAQ Berhasil Disimpan!',
+        'Data pertanyaan FAQ berhasil disimpan dan disinkronkan ke Supabase.'
+      );
     });
   </script>
 </AdminLayout>

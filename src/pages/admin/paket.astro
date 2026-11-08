@@ -6,19 +6,19 @@ import { PACKAGES } from '../../data/defaultContent';
 <AdminLayout title="Kelola Paket Outbound">
   <div class="space-y-6 text-left">
     
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#163832]">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
       <div>
-        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-white flex items-center gap-2.5">
-          <i class="fas fa-box-open text-[#DAF1DE]"></i>
+        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-slate-900 flex items-center gap-2.5">
+          <i class="fas fa-box-open text-[#0A3832]"></i>
           <span>KELOLA PAKET PILIHAN OUTBOUND</span>
         </h1>
-        <p class="text-xs text-[#8EB69B] mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           Daftar paket pilihan outbound dalam 4 kategori (Perusahaan, Family, Sekolah, Adventure).
         </p>
       </div>
 
       <div class="flex items-center gap-3">
-        <select id="pkg-cat-filter" class="px-3 py-2 rounded-lg bg-[#0B2B26] border border-[#235347] text-[#DAF1DE] text-xs focus:outline-none focus:border-[#8EB69B]">
+        <select id="pkg-cat-filter" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs focus:outline-none focus:border-emerald-600 shadow-xs">
           <option value="all">Semua Kategori</option>
           <option value="perusahaan">Perusahaan</option>
           <option value="family-gathering">Family Gathering</option>
@@ -28,9 +28,10 @@ import { PACKAGES } from '../../data/defaultContent';
         <button
           id="add-pkg-btn"
           type="button"
-          class="px-4 py-2 rounded-lg bg-[#DAF1DE] hover:bg-white text-[#051F20] font-bold text-xs uppercase tracking-wider shadow-glow-mint transition-all"
+          class="px-4 py-2.5 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all hover:scale-105 cursor-pointer flex items-center gap-1.5"
         >
-          + Tambah Paket
+          <i class="fas fa-plus text-white"></i>
+          <span class="text-white">Tambah Paket</span>
         </button>
       </div>
     </div>
@@ -38,20 +39,20 @@ import { PACKAGES } from '../../data/defaultContent';
     <div id="pkg-alert" class="hidden p-3 rounded-lg text-xs font-bold"></div>
 
     <!-- Table -->
-    <div class="rounded-2xl bg-[#0B2B26] border border-[#235347] overflow-hidden shadow-2xl">
+    <div class="rounded-2xl bg-white border border-slate-200/80 overflow-hidden shadow-xs">
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
-          <thead class="bg-[#072522] text-[10px] uppercase font-bold text-[#8EB69B] border-b border-[#163832]">
+          <thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-500 border-b border-slate-200">
             <tr>
-              <th class="py-3 px-4">Nama Paket</th>
-              <th class="py-3 px-4">Kategori</th>
-              <th class="py-3 px-4">Durasi</th>
-              <th class="py-3 px-4">Estimasi Harga</th>
-              <th class="py-3 px-4">Status</th>
-              <th class="py-3 px-4 text-right">Tindakan</th>
+              <th class="py-3.5 px-4">Nama Paket</th>
+              <th class="py-3.5 px-4">Kategori</th>
+              <th class="py-3.5 px-4">Durasi</th>
+              <th class="py-3.5 px-4">Estimasi Harga</th>
+              <th class="py-3.5 px-4">Status</th>
+              <th class="py-3.5 px-4 text-right">Tindakan</th>
             </tr>
           </thead>
-          <tbody id="packages-tbody" class="divide-y divide-[#163832] text-[#DAF1DE]/90">
+          <tbody id="packages-tbody" class="divide-y divide-slate-100 text-slate-700">
             <!-- Populated via script -->
           </tbody>
         </table>
@@ -136,8 +137,11 @@ import { PACKAGES } from '../../data/defaultContent';
           </div>
 
           <div class="flex items-center justify-end gap-3 pt-3 border-t border-[#235347]">
-            <button type="button" id="cancel-pkg-btn" class="px-4 py-2 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#8EB69B] border border-[#235347] text-xs font-bold">Batal</button>
-            <button type="submit" class="px-5 py-2 rounded bg-[#DAF1DE] hover:bg-white text-[#051F20] font-bold text-xs uppercase shadow-glow-mint">Simpan Paket</button>
+            <button type="button" id="cancel-pkg-btn" class="px-4 py-2 rounded-xl bg-[#0B2B26] hover:bg-[#163832] text-[#8EB69B] border border-[#235347] text-xs font-bold">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase shadow-md cursor-pointer flex items-center gap-1.5">
+              <i class="fas fa-save text-white"></i>
+              <span class="text-white">Simpan Paket</span>
+            </button>
           </div>
         </form>
       </div>
@@ -181,19 +185,19 @@ import { PACKAGES } from '../../data/defaultContent';
       }
 
       tbody.innerHTML = list.map((p: any, idx: number) => `
-        <tr class="hover:bg-[#163832]/50 transition-colors">
-          <td class="py-3 px-4 font-bold text-white">${p.title}</td>
-          <td class="py-3 px-4 text-[#DAF1DE] font-semibold">${p.categoryName}</td>
-          <td class="py-3 px-4 text-[#DAF1DE]/80">${p.duration}</td>
-          <td class="py-3 px-4 text-[11px] text-[#8EB69B]">${p.priceLabel}</td>
-          <td class="py-3 px-4">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#235347]/60 text-[#DAF1DE] border border-[#8EB69B]/40">Published</span>
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="py-3.5 px-4 font-bold text-slate-900">${p.title}</td>
+          <td class="py-3.5 px-4 text-emerald-700 font-semibold">${p.categoryName}</td>
+          <td class="py-3.5 px-4 text-slate-600">${p.duration}</td>
+          <td class="py-3.5 px-4 text-xs font-semibold text-slate-700">${p.priceLabel}</td>
+          <td class="py-3.5 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Published</span>
           </td>
-          <td class="py-3 px-4 text-right space-x-2">
-            <button class="edit-p-btn px-2.5 py-1 rounded bg-[#163832] hover:bg-[#235347] text-[#DAF1DE] text-[10px] font-bold border border-[#235347]" data-idx="${idx}">
+          <td class="py-3.5 px-4 text-right space-x-2">
+            <button class="edit-p-btn px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 text-xs font-semibold border border-slate-200 shadow-xs transition-colors cursor-pointer" data-idx="${idx}">
               Edit
             </button>
-            <button class="del-p-btn px-2.5 py-1 rounded bg-[#051F20] hover:bg-rose-950 text-rose-300 text-[10px] border border-[#235347]" data-idx="${idx}">
+            <button class="del-p-btn px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 text-xs font-semibold border border-rose-200 transition-colors shadow-xs cursor-pointer" data-idx="${idx}">
               Hapus
             </button>
           </td>
@@ -223,14 +227,25 @@ import { PACKAGES } from '../../data/defaultContent';
 
       document.querySelectorAll<HTMLButtonElement>('.del-p-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
-          if (confirm('Hapus paket ini?')) {
-            const idx = Number(btn.dataset.idx);
-            const targetSlug = list[idx]?.slug;
+          const idx = Number(btn.dataset.idx);
+          const target = list[idx];
+          const confirmed = await (window as any).showAdminConfirm?.({
+            title: 'Hapus Paket Outbound',
+            message: `Apakah Anda yakin ingin menghapus paket "${target?.title || 'ini'}"? Tindakan ini tidak dapat dibatalkan.`,
+            type: 'delete',
+            confirmText: 'Ya, Hapus Paket'
+          });
+          if (confirmed !== false) {
+            const targetSlug = target?.slug;
             list.splice(idx, 1);
             savePackages(list);
             if (targetSlug) {
               await deletePackageFromSupabase(targetSlug);
             }
+            (window as any).showAdminNotification?.(
+              'Paket Dihapus',
+              `Paket "${target?.title || ''}" berhasil dihapus dari sistem.`
+            );
           }
         });
       });
@@ -297,6 +312,17 @@ import { PACKAGES } from '../../data/defaultContent';
       const list = getPackages();
       const idx = Number((document.getElementById('pkg-idx') as HTMLInputElement).value);
       const title = (document.getElementById('p-title') as HTMLInputElement).value;
+
+      const confirmed = await (window as any).showAdminConfirm?.({
+        title: idx >= 0 ? 'Konfirmasi Simpan Paket' : 'Konfirmasi Tambah Paket',
+        message: idx >= 0 
+          ? `Apakah Anda yakin ingin menyimpan perubahan pada paket "${title}"?`
+          : `Apakah Anda yakin ingin menambahkan paket baru "${title}"?`,
+        type: 'save',
+        confirmText: idx >= 0 ? 'Ya, Simpan Perubahan' : 'Ya, Tambah Paket'
+      });
+      if (confirmed === false) return;
+
       const categorySlug = (document.getElementById('p-category') as HTMLSelectElement).value;
       const duration = (document.getElementById('p-duration') as HTMLInputElement).value;
       const excerpt = (document.getElementById('p-excerpt') as HTMLTextAreaElement).value;
@@ -341,6 +367,11 @@ import { PACKAGES } from '../../data/defaultContent';
         alertBox.textContent = '✓ Data paket berhasil disimpan ke Front-End & Supabase!';
         setTimeout(() => alertBox.classList.add('hidden'), 2500);
       }
+
+      (window as any).showAdminNotification?.(
+        'Paket Berhasil Disimpan!',
+        `Data paket "${savedItem.title}" berhasil disimpan dan disinkronkan ke Supabase.`
+      );
     });
   </script>
 </AdminLayout>

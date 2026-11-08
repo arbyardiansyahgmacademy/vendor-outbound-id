@@ -5,13 +5,13 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
 <AdminLayout title="Kelola Leads Masuk">
   <div class="space-y-6 text-left">
     
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#163832]">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
       <div>
-        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-white flex items-center gap-2.5">
-          <i class="fas fa-inbox text-[#DAF1DE]"></i>
+        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-slate-900 flex items-center gap-2.5">
+          <i class="fas fa-inbox text-[#0A3832]"></i>
           <span>LEADS &amp; KONSULTASI MASUK</span>
         </h1>
-        <p class="text-xs text-[#8EB69B] mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           Daftar seluruh calon pelanggan yang mengisi formulir konsultasi website.
         </p>
       </div>
@@ -21,11 +21,11 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
           type="text"
           id="lead-search-input"
           placeholder="Cari nama / WhatsApp..."
-          class="px-3.5 py-2 rounded-lg bg-[#051F20]/90 border border-[#235347] text-[#DAF1DE] placeholder-[#8EB69B]/40 text-xs focus:outline-none focus:border-[#8EB69B]"
+          class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 text-xs focus:outline-none focus:border-[#0A3832] shadow-xs"
         />
         <select
           id="lead-status-filter"
-          class="px-3 py-2 rounded-lg bg-[#0B2B26] border border-[#235347] text-[#DAF1DE] text-xs focus:outline-none focus:border-[#8EB69B]"
+          class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs focus:outline-none focus:border-[#0A3832] shadow-xs cursor-pointer font-medium"
         >
           <option value="all">Semua Status</option>
           <option value="Baru">Baru</option>
@@ -38,22 +38,22 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
     </div>
 
     <!-- Leads Table Container -->
-    <div class="rounded-2xl bg-[#0B2B26] border border-[#235347] overflow-hidden shadow-2xl">
+    <div class="rounded-2xl bg-white border border-slate-200/80 overflow-hidden shadow-xs">
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
-          <thead class="bg-[#072522] text-[10px] uppercase font-bold text-[#8EB69B] border-b border-[#163832]">
+          <thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-500 border-b border-slate-200">
             <tr>
-              <th class="py-3 px-4">Tanggal Masuk</th>
-              <th class="py-3 px-4">Nama &amp; Instansi</th>
-              <th class="py-3 px-4">Kontak WhatsApp</th>
-              <th class="py-3 px-4">Program</th>
-              <th class="py-3 px-4">Est. Peserta &amp; Lokasi</th>
-              <th class="py-3 px-4">Pesan Konsultasi</th>
-              <th class="py-3 px-4">Status</th>
-              <th class="py-3 px-4 text-right">Tindakan</th>
+              <th class="py-3.5 px-4">Tanggal Masuk</th>
+              <th class="py-3.5 px-4">Nama &amp; Instansi</th>
+              <th class="py-3.5 px-4">Kontak WhatsApp</th>
+              <th class="py-3.5 px-4">Program</th>
+              <th class="py-3.5 px-4">Est. Peserta &amp; Lokasi</th>
+              <th class="py-3.5 px-4">Pesan Konsultasi</th>
+              <th class="py-3.5 px-4">Status</th>
+              <th class="py-3.5 px-4 text-right">Tindakan</th>
             </tr>
           </thead>
-          <tbody id="leads-table-body" class="divide-y divide-[#163832] text-[#DAF1DE]/90">
+          <tbody id="leads-table-body" class="divide-y divide-slate-100 text-slate-700">
             <!-- Populated via script -->
           </tbody>
         </table>
@@ -99,7 +99,7 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
       }
 
       if (leads.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-[#8EB69B]">Tidak ada leads yang sesuai filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-500">Tidak ada leads yang sesuai filter.</td></tr>`;
         return;
       }
 
@@ -108,32 +108,32 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
         const waUrl = `https://wa.me/${waClean}?text=${encodeURIComponent(`Halo ${l.name}, kami dari tim Provider Outbound Batu Malang ingin mengonfirmasi permintaan konsultasi program ${l.service_type}.`)}`;
 
         return `
-          <tr class="hover:bg-[#163832]/50 transition-colors">
-            <td class="py-3.5 px-4 text-[11px] text-[#8EB69B]/70 whitespace-nowrap">
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-3.5 px-4 text-[11px] text-slate-500 whitespace-nowrap">
               ${new Date(l.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
             </td>
             <td class="py-3.5 px-4">
-              <div class="font-bold text-white text-xs">${l.name}</div>
-              <div class="text-[11px] text-[#8EB69B]">${l.organization || '-'}</div>
+              <div class="font-bold text-slate-900 text-xs">${l.name}</div>
+              <div class="text-[11px] text-slate-500">${l.organization || '-'}</div>
             </td>
-            <td class="py-3.5 px-4 font-mono text-[#DAF1DE]">
+            <td class="py-3.5 px-4 font-mono font-medium text-emerald-700">
               ${l.whatsapp}
             </td>
-            <td class="py-3.5 px-4 font-semibold text-white">
+            <td class="py-3.5 px-4 font-bold text-slate-900">
               ${l.service_type}
             </td>
             <td class="py-3.5 px-4 text-[11px]">
-              <div>${l.participant_count ? l.participant_count + ' Peserta' : '-'}</div>
-              <div class="text-[#8EB69B]">${l.preferred_location || 'Batu/Malang'}</div>
+              <div class="font-semibold text-slate-800">${l.participant_count ? l.participant_count + ' Peserta' : '-'}</div>
+              <div class="text-slate-500">${l.preferred_location || 'Batu/Malang'}</div>
             </td>
             <td class="py-3.5 px-4 max-w-xs">
-              <div class="text-xs text-[#DAF1DE]/80 line-clamp-2" title="${l.message}">
+              <div class="text-xs text-slate-600 line-clamp-2" title="${l.message}">
                 ${l.message}
               </div>
             </td>
             <td class="py-3.5 px-4 whitespace-nowrap">
               <select
-                class="status-changer px-2 py-1 rounded text-[11px] font-bold bg-[#051F20] border border-[#235347] text-[#DAF1DE]"
+                class="status-changer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-200 text-slate-800 shadow-xs cursor-pointer focus:outline-none focus:border-[#0A3832]"
                 data-lead-idx="${idx}"
               >
                 <option value="Baru" ${l.status === 'Baru' ? 'selected' : ''}>Baru</option>
@@ -147,13 +147,14 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
               <a
                 href="${waUrl}"
                 target="_blank"
-                class="px-2.5 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] inline-flex items-center gap-1 shadow"
+                class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] inline-flex items-center gap-1 shadow-xs transition"
               >
+                <i class="fab fa-whatsapp"></i>
                 <span>Chat WA</span>
               </a>
               <button
                 type="button"
-                class="delete-lead-btn px-2 py-1.5 rounded bg-[#163832] hover:bg-rose-950 text-rose-300 text-[10px] border border-[#235347]"
+                class="delete-lead-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-600 hover:text-rose-700 text-[10px] font-semibold border border-rose-200 shadow-xs transition"
                 data-lead-idx="${idx}"
               >
                 Hapus
@@ -178,12 +179,23 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
 
       // Attach event listeners for delete
       document.querySelectorAll<HTMLButtonElement>('.delete-lead-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (confirm('Hapus data lead ini?')) {
-            const idx = Number(btn.dataset.leadIdx);
-            const allLeads = getLeads();
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.leadIdx);
+          const allLeads = getLeads();
+          const target = allLeads[idx];
+          const confirmed = await (window as any).showAdminConfirm?.({
+            title: 'Hapus Data Lead',
+            message: `Apakah Anda yakin ingin menghapus data lead dari "${target?.name || 'klien ini'}"? Tindakan ini tidak dapat dibatalkan.`,
+            type: 'delete',
+            confirmText: 'Ya, Hapus Lead'
+          });
+          if (confirmed !== false) {
             allLeads.splice(idx, 1);
             saveLeads(allLeads);
+            (window as any).showAdminNotification?.(
+              'Lead Dihapus',
+              `Data lead dari "${target?.name || ''}" berhasil dihapus.`
+            );
           }
         });
       });

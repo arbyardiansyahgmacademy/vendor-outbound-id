@@ -7,18 +7,18 @@ import { SITE_INFO } from '../../../data/defaultContent';
   <div class="space-y-8 text-left max-w-5xl">
     
     <!-- Top Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#235347]">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
       <div>
         <div class="flex items-center gap-2 mb-1">
-          <a href="/admin/halaman" class="text-xs text-[#DAF1DE] hover:underline">← Master Halaman</a>
-          <span class="text-xs text-[#235347]">/</span>
-          <span class="text-xs text-[#8EB69B]">Editor Tentang Kami</span>
+          <a href="/admin/halaman" class="text-xs text-slate-500 hover:text-slate-900 transition-colors">← Master Halaman</a>
+          <span class="text-xs text-slate-300">/</span>
+          <span class="text-xs font-semibold text-[#0A3832]">Editor Tentang Kami</span>
         </div>
-        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-white flex items-center gap-2">
-          <i class="fas fa-users text-[#8EB69B]"></i>
+        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-slate-900 flex items-center gap-2">
+          <i class="fas fa-users text-[#0A3832]"></i>
           <span>EDITOR SECTION-TO-SECTION TENTANG KAMI</span>
         </h1>
-        <p class="text-xs text-[#8EB69B] mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           Kelola Head SEO, Hero Section, Narasi Profil, Foto Tim, 4 Pilar Mutu, dan Visi Misi lengkap dengan kontrol gambar di setiap section.
         </p>
       </div>
@@ -27,9 +27,9 @@ import { SITE_INFO } from '../../../data/defaultContent';
         <a
           href="/tentang-kami"
           target="_blank"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#163832] hover:bg-[#235347] text-[#DAF1DE] text-xs font-bold border border-[#235347] transition-all hover:scale-105"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors shadow-xs"
         >
-          <i class="fas fa-external-link-alt"></i>
+          <i class="fas fa-external-link-alt text-[10px]"></i>
           <span>Buka Halaman Live</span>
         </a>
       </div>
@@ -436,19 +436,15 @@ Memberikan pelayanan ramah, responsif, dan transparan bagi seluruh mitra instans
         </div>
       </div>
 
-      <!-- Action Button Submit Bar -->
-      <div class="sticky bottom-4 z-30 flex items-center justify-between p-4 rounded-xl bg-[#0B2B26]/95 border-2 border-[#8EB69B]/40 shadow-2xl backdrop-blur-md">
-        <div class="text-xs text-[#8EB69B] hidden sm:block">
-          <i class="fas fa-check-circle text-[#DAF1DE] mr-1"></i>
-          <span>Perubahan tersimpan ke LocalStorage &amp; Cloud Database Supabase</span>
-        </div>
-
+      <!-- Floating Save Button: Pojok Kanan Bawah -->
+      <div class="fixed bottom-6 right-6 z-40">
         <button
           type="submit"
-          class="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-[#DAF1DE] hover:bg-white text-[#051F20] font-heading font-black text-xs uppercase tracking-wider shadow-glow-mint transition-all hover:scale-105 flex items-center justify-center gap-2"
+          id="btn-save-tentang"
+          class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase tracking-wider shadow-2xl transition-all hover:scale-105 cursor-pointer border border-white/20 active:scale-95"
         >
-          <i class="fas fa-save text-sm"></i>
-          <span>Simpan Perubahan Tentang Kami</span>
+          <i class="fas fa-save text-white text-sm"></i>
+          <span class="text-white">Simpan Perubahan</span>
         </button>
       </div>
 
@@ -577,6 +573,15 @@ Memberikan pelayanan ramah, responsif, dan transparan bagi seluruh mitra instans
 
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      const confirmed = await (window as any).showAdminConfirm?.({
+        title: 'Konfirmasi Simpan Perubahan',
+        message: 'Apakah Anda yakin untuk melakukan perubahan pada halaman Tentang Kami? Data akan diperbarui dan disinkronkan ke Supabase Cloud.',
+        type: 'save',
+        confirmText: 'Ya, Simpan Perubahan'
+      });
+      if (confirmed === false) return;
+
       const payload = {
         seoTitle: (document.getElementById('t-seo-title') as HTMLInputElement).value,
         seoOg: (document.getElementById('t-seo-og') as HTMLInputElement).value,
@@ -631,6 +636,11 @@ Memberikan pelayanan ramah, responsif, dan transparan bagi seluruh mitra instans
         alertBox.textContent = '✓ Seluruh section & gambar Halaman Tentang Kami berhasil tersimpan & tersinkron ke Cloud Supabase!';
         setTimeout(() => alertBox.classList.add('hidden'), 4000);
       }
+
+      (window as any).showAdminNotification?.(
+        'Perubahan Berhasil Disimpan!',
+        'Seluruh konten Halaman Tentang Kami berhasil diperbarui dan disinkronkan ke Supabase Cloud.'
+      );
     });
   </script>
 </AdminLayout>

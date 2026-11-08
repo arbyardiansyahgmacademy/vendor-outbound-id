@@ -7,20 +7,20 @@ import { SITE_INFO } from '../../data/defaultContent';
   <div class="space-y-8 text-left max-w-4xl">
     
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#235347]">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
       <div>
-        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-white flex items-center gap-2.5">
-          <i class="fas fa-user-shield text-[#8EB69B]"></i>
+        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-slate-900 flex items-center gap-2.5">
+          <i class="fas fa-user-shield text-[#0A3832]"></i>
           <span>PROFIL ADMINISTRATOR</span>
         </h1>
-        <p class="text-xs text-[#8EB69B] mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           Kelola informasi nama, email, foto profil avatar resmi, dan keamanan kata sandi akun admin Anda.
         </p>
       </div>
 
       <div class="flex items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#163832] border border-[#235347] text-[#DAF1DE] text-xs font-bold shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-[#8EB69B] animate-pulse"></span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shadow-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span>Akun Aktif &amp; Terverifikasi</span>
         </span>
       </div>
@@ -208,13 +208,15 @@ import { SITE_INFO } from '../../data/defaultContent';
             </div>
           </div>
 
-          <div class="flex justify-end pt-2">
+          <!-- Floating Save Button: Pojok Kanan Bawah -->
+          <div class="fixed bottom-6 right-6 z-40">
             <button
               type="submit"
-              class="px-5 py-2.5 rounded-lg bg-[#DAF1DE] hover:bg-white text-[#051F20] font-heading font-black text-xs uppercase tracking-wider shadow-glow-mint transition-all hover:scale-105 flex items-center gap-2"
+              id="btn-save-profile"
+              class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase tracking-wider shadow-2xl transition-all hover:scale-105 cursor-pointer border border-white/20 active:scale-95"
             >
-              <i class="fas fa-save"></i>
-              <span>Simpan Perubahan Profil</span>
+              <i class="fas fa-save text-white text-sm"></i>
+              <span class="text-white">Simpan Perubahan</span>
             </button>
           </div>
         </form>
@@ -310,10 +312,10 @@ import { SITE_INFO } from '../../data/defaultContent';
           <div class="flex justify-end pt-2">
             <button
               type="submit"
-              class="px-5 py-2.5 rounded-lg bg-[#163832] hover:bg-[#235347] text-[#DAF1DE] border border-[#235347] font-heading font-black text-xs uppercase tracking-wider shadow-md transition-all hover:scale-105 flex items-center gap-2"
+              class="px-6 py-2.5 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-heading font-black text-xs uppercase tracking-wider shadow-md transition-all hover:scale-105 flex items-center gap-2 cursor-pointer"
             >
-              <i class="fas fa-lock"></i>
-              <span>Perbarui Kata Sandi</span>
+              <i class="fas fa-lock text-white"></i>
+              <span class="text-white">Perbarui Kata Sandi</span>
             </button>
           </div>
         </form>
@@ -443,8 +445,17 @@ import { SITE_INFO } from '../../data/defaultContent';
     });
 
     // Handle Profile Form Submit
-    infoForm?.addEventListener('submit', (e) => {
+    infoForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      const confirmed = await (window as any).showAdminConfirm?.({
+        title: 'Konfirmasi Simpan Profil',
+        message: 'Apakah Anda yakin untuk melakukan perubahan pada informasi profil administrator ini?',
+        type: 'save',
+        confirmText: 'Ya, Simpan Profil'
+      });
+      if (confirmed === false) return;
+
       const updatedProfile = {
         name: nameInput?.value.trim() || DEFAULT_PROFILE.name,
         email: emailInput?.value.trim() || DEFAULT_PROFILE.email,
@@ -461,10 +472,14 @@ import { SITE_INFO } from '../../data/defaultContent';
       syncSiteSettingsToSupabase('admin_profile', updatedProfile);
 
       showAlert('✓ Informasi profil dan foto admin tersimpan ke Cloud Supabase & Web!');
+      (window as any).showAdminNotification?.(
+        'Profil Berhasil Diperbarui!',
+        'Informasi profil dan foto avatar administrator berhasil disimpan ke Supabase & Web.'
+      );
     });
 
     // Handle Password Change Form Submit
-    pwdForm?.addEventListener('submit', (e) => {
+    pwdForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const currentPwd = (document.getElementById('current-password') as HTMLInputElement).value;
       const newPwd = (document.getElementById('new-password') as HTMLInputElement).value;
@@ -487,6 +502,14 @@ import { SITE_INFO } from '../../data/defaultContent';
         return;
       }
 
+      const confirmed = await (window as any).showAdminConfirm?.({
+        title: 'Konfirmasi Ubah Sandi',
+        message: 'Apakah Anda yakin ingin memperbarui kata sandi akun administrator ini? Pastikan Anda mengingat kata sandi baru.',
+        type: 'save',
+        confirmText: 'Ya, Perbarui Sandi'
+      });
+      if (confirmed === false) return;
+
       // Save new password
       localStorage.setItem('vo_admin_password', newPwd);
 
@@ -495,6 +518,10 @@ import { SITE_INFO } from '../../data/defaultContent';
 
       pwdForm.reset();
       showAlert('✓ Kata sandi administrator berhasil diperbarui dan tersimpan ke Cloud Supabase! Gunakan sandi baru saat login.');
+      (window as any).showAdminNotification?.(
+        'Kata Sandi Berhasil Diubah!',
+        'Kata sandi akun admin telah berhasil diperbarui dan disinkronkan ke Supabase.'
+      );
     });
 
     // Toggle Password Visibility Eye

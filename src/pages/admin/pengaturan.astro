@@ -7,13 +7,13 @@ import { SITE_INFO } from '../../data/defaultContent';
   <div class="space-y-6 text-left max-w-5xl">
     
     <!-- Top Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#235347]">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
       <div>
-        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-white flex items-center gap-2.5">
-          <i class="fas fa-sliders-h text-[#8EB69B]"></i>
+        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-slate-900 flex items-center gap-2.5">
+          <i class="fas fa-sliders-h text-[#0A3832]"></i>
           <span>PENGATURAN GLOBAL, TATA LETAK &amp; SEO</span>
         </h1>
-        <p class="text-xs text-[#8EB69B] mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           Pusat kendali CRUD section Head (SEO &amp; Meta), Navbar (Menu Navigasi), Footer (Sosial Media &amp; Link), serta Integrasi WhatsApp &amp; Kontak.
         </p>
       </div>
@@ -22,10 +22,10 @@ import { SITE_INFO } from '../../data/defaultContent';
         <button
           type="button"
           id="btn-pull-cloud"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#163832] hover:bg-[#235347] text-[#DAF1DE] text-xs font-bold border border-[#235347] transition-all hover:scale-105"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors shadow-xs cursor-pointer"
           title="Tarik data terbaru langsung dari Cloud Supabase"
         >
-          <i class="fas fa-cloud-download-alt text-[#8EB69B]"></i>
+          <i class="fas fa-cloud-download-alt text-[#0A3832]"></i>
           <span>Tarik dari Supabase</span>
         </button>
       </div>
@@ -659,19 +659,15 @@ import { SITE_INFO } from '../../data/defaultContent';
         </div>
       </div>
 
-      <!-- Action Button Submit Bar -->
-      <div class="sticky bottom-4 z-30 flex items-center justify-between p-4 rounded-xl bg-[#0B2B26]/95 border-2 border-[#8EB69B]/40 shadow-2xl backdrop-blur-md">
-        <div class="text-xs text-[#8EB69B] hidden sm:block">
-          <i class="fas fa-check-circle text-[#DAF1DE] mr-1"></i>
-          <span>Perubahan otomatis tersimpan ke Cache Web &amp; Sinkron Cloud Supabase</span>
-        </div>
-
+      <!-- Floating Save Button: Pojok Kanan Bawah -->
+      <div class="fixed bottom-6 right-6 z-40">
         <button
           type="submit"
-          class="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#DAF1DE] hover:bg-white text-[#051F20] font-heading font-black text-xs uppercase tracking-wider shadow-glow-mint transition-all hover:scale-105 flex items-center justify-center gap-2"
+          id="btn-save-settings"
+          class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase tracking-wider shadow-2xl transition-all hover:scale-105 cursor-pointer border border-white/20 active:scale-95"
         >
-          <i class="fas fa-save text-sm"></i>
-          <span>Simpan Seluruh Pengaturan &amp; Tata Letak</span>
+          <i class="fas fa-save text-white text-sm"></i>
+          <span class="text-white">Simpan Perubahan</span>
         </button>
       </div>
 
@@ -798,11 +794,19 @@ import { SITE_INFO } from '../../data/defaultContent';
       });
 
       tbody.querySelectorAll('[data-delete-nav]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', async (e) => {
           const idx = Number((e.currentTarget as HTMLElement).getAttribute('data-delete-nav'));
-          if (confirm(`Hapus menu "${currentNavItems[idx].label}"?`)) {
+          const item = currentNavItems[idx];
+          const confirmed = await (window as any).showAdminConfirm?.({
+            title: 'Hapus Menu Navigasi',
+            message: `Apakah Anda yakin ingin menghapus menu "${item?.label || 'ini'}"?`,
+            type: 'delete',
+            confirmText: 'Ya, Hapus Menu'
+          });
+          if (confirmed !== false) {
             currentNavItems.splice(idx, 1);
             renderNavTable();
+            (window as any).showAdminNotification?.('Menu Dihapus', 'Menu navigasi berhasil dihapus dari daftar.');
           }
         });
       });
@@ -857,11 +861,19 @@ import { SITE_INFO } from '../../data/defaultContent';
       });
 
       tbody.querySelectorAll('[data-delete-foot]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', async (e) => {
           const idx = Number((e.currentTarget as HTMLElement).getAttribute('data-delete-foot'));
-          if (confirm(`Hapus link footer "${currentFootItems[idx].label}"?`)) {
+          const item = currentFootItems[idx];
+          const confirmed = await (window as any).showAdminConfirm?.({
+            title: 'Hapus Link Footer',
+            message: `Apakah Anda yakin ingin menghapus link footer "${item?.label || 'ini'}"?`,
+            type: 'delete',
+            confirmText: 'Ya, Hapus Link'
+          });
+          if (confirmed !== false) {
             currentFootItems.splice(idx, 1);
             renderFootTable();
+            (window as any).showAdminNotification?.('Link Dihapus', 'Link footer berhasil dihapus dari daftar.');
           }
         });
       });
@@ -878,10 +890,17 @@ import { SITE_INFO } from '../../data/defaultContent';
     });
 
     // Reset navbar button
-    document.getElementById('btn-reset-nav-default')?.addEventListener('click', () => {
-      if (confirm('Kembalikan susunan menu navbar ke 7 menu bawaan?')) {
+    document.getElementById('btn-reset-nav-default')?.addEventListener('click', async () => {
+      const confirmed = await (window as any).showAdminConfirm?.({
+        title: 'Reset Menu Navbar',
+        message: 'Apakah Anda yakin ingin mengembalikan susunan menu navbar ke 7 menu bawaan?',
+        type: 'delete',
+        confirmText: 'Ya, Reset Menu'
+      });
+      if (confirmed !== false) {
         currentNavItems = [...DEFAULT_NAV_ITEMS];
         renderNavTable();
+        (window as any).showAdminNotification?.('Menu Direset', 'Susunan menu navbar dikembalikan ke bawaan.');
       }
     });
 
@@ -1071,6 +1090,14 @@ import { SITE_INFO } from '../../data/defaultContent';
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
 
+      const confirmed = await (window as any).showAdminConfirm?.({
+        title: 'Konfirmasi Simpan Pengaturan',
+        message: 'Apakah Anda yakin untuk menyimpan perubahan pengaturan global, tata letak navbar & footer, dan konfigurasi SEO? Data akan langsung disinkronkan ke Cloud Supabase & Website.',
+        type: 'save',
+        confirmText: 'Ya, Simpan Pengaturan'
+      });
+      if (confirmed === false) return;
+
       // 1. Head Payload
       const headPayload = {
         tagline: (document.getElementById('set-tagline') as HTMLInputElement).value,
@@ -1154,6 +1181,11 @@ import { SITE_INFO } from '../../data/defaultContent';
         alertBox.textContent = '✓ Seluruh perubahan Head, Navbar, Footer & WhatsApp berhasil tersimpan ke Cloud Supabase & Aktif di Web!';
         setTimeout(() => alertBox.classList.add('hidden'), 4000);
       }
+
+      (window as any).showAdminNotification?.(
+        'Pengaturan Berhasil Disimpan!',
+        'Seluruh perubahan Head, Navbar, Footer & WhatsApp berhasil tersimpan ke Cloud Supabase & Aktif di Web.'
+      );
     });
   </script>
 </AdminLayout>

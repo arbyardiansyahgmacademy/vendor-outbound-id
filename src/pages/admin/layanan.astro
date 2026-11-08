@@ -6,13 +6,13 @@ import { SERVICES } from '../../data/defaultContent';
 <AdminLayout title="Kelola Layanan Outbound">
   <div class="space-y-6 text-left">
     
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#163832]">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
       <div>
-        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-white flex items-center gap-2.5">
-          <i class="fas fa-briefcase text-[#DAF1DE]"></i>
+        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-slate-900 flex items-center gap-2.5">
+          <i class="fas fa-briefcase text-[#0A3832]"></i>
           <span>KELOLA LAYANAN UTAMA</span>
         </h1>
-        <p class="text-xs text-[#8EB69B] mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           Atur informasi 4 layanan utama, manfaat, dan daftar aktivitas (PRD Section 11.8).
         </p>
       </div>
@@ -20,9 +20,10 @@ import { SERVICES } from '../../data/defaultContent';
       <button
         id="add-service-btn"
         type="button"
-        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#DAF1DE] hover:bg-white text-[#051F20] font-bold text-xs uppercase tracking-wider transition-all shadow-glow-mint"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm hover:scale-105 cursor-pointer"
       >
-        <span>+ Tambah Layanan</span>
+        <i class="fas fa-plus text-white"></i>
+        <span>Tambah Layanan</span>
       </button>
     </div>
 
@@ -116,8 +117,11 @@ import { SERVICES } from '../../data/defaultContent';
           </div>
 
           <div class="flex items-center justify-end gap-3 pt-3 border-t border-[#235347]">
-            <button type="button" id="cancel-btn" class="px-4 py-2 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#8EB69B] border border-[#235347] text-xs font-bold">Batal</button>
-            <button type="submit" class="px-5 py-2 rounded bg-[#DAF1DE] hover:bg-white text-[#051F20] font-bold text-xs uppercase shadow-glow-mint">Simpan Layanan</button>
+            <button type="button" id="cancel-btn" class="px-4 py-2 rounded-xl bg-[#0B2B26] hover:bg-[#163832] text-[#8EB69B] border border-[#235347] text-xs font-bold">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase shadow-md cursor-pointer flex items-center gap-1.5">
+              <i class="fas fa-save text-white"></i>
+              <span class="text-white">Simpan Layanan</span>
+            </button>
           </div>
         </form>
       </div>
@@ -155,22 +159,22 @@ import { SERVICES } from '../../data/defaultContent';
       const list = getServices();
 
       tbody.innerHTML = list.map((s: any, idx: number) => `
-        <tr class="hover:bg-[#163832]/50 transition-colors">
-          <td class="py-3 px-4 font-bold text-[#DAF1DE]">${idx + 1}</td>
-          <td class="py-3 px-4">
-            <img src="${s.imageUrl}" alt="${s.title}" class="w-12 h-8 object-cover rounded bg-[#051F20] border border-[#235347]" />
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="py-3.5 px-4 font-bold text-slate-500">${idx + 1}</td>
+          <td class="py-3.5 px-4">
+            <img src="${s.imageUrl}" alt="${s.title}" class="w-12 h-8 object-cover rounded-lg bg-slate-100 border border-slate-200" />
           </td>
-          <td class="py-3 px-4 font-bold text-white">${s.title}</td>
-          <td class="py-3 px-4 text-[#8EB69B] font-mono text-[11px]">/layanan/${s.slug}</td>
-          <td class="py-3 px-4 text-xs text-[#DAF1DE]/80">${s.targetAudience || '-'}</td>
-          <td class="py-3 px-4">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#235347]/60 text-[#DAF1DE] border border-[#8EB69B]/40">Published</span>
+          <td class="py-3.5 px-4 font-bold text-slate-900">${s.title}</td>
+          <td class="py-3.5 px-4 text-slate-500 font-mono text-xs">/layanan/${s.slug}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-600">${s.targetAudience || '-'}</td>
+          <td class="py-3.5 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Published</span>
           </td>
-          <td class="py-3 px-4 text-right space-x-2">
-            <button class="edit-svc-btn px-2.5 py-1 rounded bg-[#163832] hover:bg-[#235347] text-[#DAF1DE] text-[10px] font-bold border border-[#235347]" data-idx="${idx}">
+          <td class="py-3.5 px-4 text-right space-x-2">
+            <button class="edit-svc-btn px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 text-xs font-semibold border border-slate-200 shadow-xs transition-colors cursor-pointer" data-idx="${idx}">
               Edit
             </button>
-            <button class="del-svc-btn px-2.5 py-1 rounded bg-[#051F20] hover:bg-rose-950 text-rose-300 text-[10px] border border-[#235347]" data-idx="${idx}">
+            <button class="del-svc-btn px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 text-xs font-semibold border border-rose-200 transition-colors shadow-xs cursor-pointer" data-idx="${idx}">
               Hapus
             </button>
           </td>
@@ -201,14 +205,25 @@ import { SERVICES } from '../../data/defaultContent';
       // Attach delete handlers
       document.querySelectorAll<HTMLButtonElement>('.del-svc-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
-          if (confirm('Hapus item layanan ini?')) {
-            const idx = Number(btn.dataset.idx);
-            const targetSlug = list[idx]?.slug;
+          const idx = Number(btn.dataset.idx);
+          const target = list[idx];
+          const confirmed = await (window as any).showAdminConfirm?.({
+            title: 'Hapus Layanan',
+            message: `Apakah Anda yakin ingin menghapus layanan "${target?.title || 'ini'}"? Tindakan ini tidak dapat dibatalkan.`,
+            type: 'delete',
+            confirmText: 'Ya, Hapus Layanan'
+          });
+          if (confirmed !== false) {
+            const targetSlug = target?.slug;
             list.splice(idx, 1);
             saveServices(list);
             if (targetSlug) {
               await deleteServiceFromSupabase(targetSlug);
             }
+            (window as any).showAdminNotification?.(
+              'Layanan Dihapus',
+              `Layanan "${target?.title || ''}" berhasil dihapus dari sistem.`
+            );
           }
         });
       });
@@ -273,6 +288,17 @@ import { SERVICES } from '../../data/defaultContent';
       const list = getServices();
       const idx = Number((document.getElementById('service-id') as HTMLInputElement).value);
       const title = (document.getElementById('svc-title') as HTMLInputElement).value;
+
+      const confirmed = await (window as any).showAdminConfirm?.({
+        title: idx >= 0 ? 'Konfirmasi Simpan Layanan' : 'Konfirmasi Tambah Layanan',
+        message: idx >= 0 
+          ? `Apakah Anda yakin ingin menyimpan perubahan pada layanan "${title}"?`
+          : `Apakah Anda yakin ingin menambahkan layanan baru "${title}"?`,
+        type: 'save',
+        confirmText: idx >= 0 ? 'Ya, Simpan Perubahan' : 'Ya, Tambah Layanan'
+      });
+      if (confirmed === false) return;
+
       const slug = (document.getElementById('svc-slug') as HTMLInputElement).value;
       const excerpt = (document.getElementById('svc-excerpt') as HTMLTextAreaElement).value;
       const targetAudience = (document.getElementById('svc-target') as HTMLInputElement).value;
@@ -311,6 +337,11 @@ import { SERVICES } from '../../data/defaultContent';
         alertBox.textContent = '✓ Data layanan berhasil disimpan ke Front-End & Supabase!';
         setTimeout(() => alertBox.classList.add('hidden'), 2500);
       }
+
+      (window as any).showAdminNotification?.(
+        'Layanan Berhasil Disimpan!',
+        `Data layanan "${savedItem.title}" berhasil disimpan dan disinkronkan ke Supabase.`
+      );
     });
   </script>
 </AdminLayout>

@@ -5,13 +5,13 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
 <AdminLayout title="Kelola Testimoni">
   <div class="space-y-6 text-left">
     
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#163832]">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
       <div>
-        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-white flex items-center gap-2.5">
-          <i class="fas fa-comment-dots text-[#DAF1DE]"></i>
+        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-slate-900 flex items-center gap-2.5">
+          <i class="fas fa-comment-dots text-[#0A3832]"></i>
           <span>KELOLA TESTIMONI &amp; ULASAN KLIEN</span>
         </h1>
-        <p class="text-xs text-[#8EB69B] mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           Hanya testimoni nyata yang telah dikonfirmasi izin publikasinya yang dapat ditampilkan di frontend (PRD Section 1.5 & 12.11).
         </p>
       </div>
@@ -19,9 +19,10 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
       <button
         id="add-testi-btn"
         type="button"
-        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#DAF1DE] hover:bg-white text-[#051F20] font-bold text-xs uppercase tracking-wider shadow-glow-mint transition-all"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all hover:scale-105 cursor-pointer"
       >
-        <span>+ Tambah Testimoni Resmi</span>
+        <i class="fas fa-plus text-white"></i>
+        <span>Tambah Testimoni Resmi</span>
       </button>
     </div>
 
@@ -130,8 +131,11 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
           </div>
 
           <div class="flex items-center justify-end gap-3 pt-3 border-t border-[#235347]">
-            <button type="button" id="cancel-testi-btn" class="px-4 py-2 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#8EB69B] border border-[#235347] text-xs font-bold">Batal</button>
-            <button type="submit" class="px-5 py-2 rounded bg-[#DAF1DE] hover:bg-white text-[#051F20] font-bold text-xs uppercase shadow-glow-mint">Simpan Testimoni</button>
+            <button type="button" id="cancel-testi-btn" class="px-4 py-2 rounded-xl bg-[#0B2B26] hover:bg-[#163832] text-[#8EB69B] border border-[#235347] text-xs font-bold">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase shadow-md cursor-pointer flex items-center gap-1.5">
+              <i class="fas fa-save text-white"></i>
+              <span class="text-white">Simpan Testimoni</span>
+            </button>
           </div>
         </form>
       </div>
@@ -230,30 +234,30 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
       }
 
       tbody.innerHTML = list.map((item: any, idx: number) => `
-        <tr class="hover:bg-[#163832]/50 transition-colors">
-          <td class="py-3 px-4 font-bold text-white">
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="py-3.5 px-4 font-bold text-slate-900">
             <div class="flex items-center gap-2.5">
-              <img src="${item.avatar || '/images/testimonials/client-1.webp'}" alt="${item.name || item.display_name}" class="w-8 h-8 rounded-full object-cover border border-[#235347] flex-shrink-0" />
+              <img src="${item.avatar || '/images/testimonials/client-1.webp'}" alt="${item.name || item.display_name}" class="w-9 h-9 rounded-full object-cover border border-slate-200 flex-shrink-0" />
               <div>
-                <div>${item.name || item.display_name}</div>
-                <div class="text-[10px] text-[#8EB69B] font-normal">${item.role || ''}</div>
+                <div class="font-bold text-slate-900">${item.name || item.display_name}</div>
+                <div class="text-[11px] text-slate-500 font-normal">${item.role || ''}</div>
               </div>
             </div>
           </td>
-          <td class="py-3 px-4 text-[#DAF1DE] font-semibold">${item.company || item.organization || '-'}</td>
-          <td class="py-3 px-4 text-[#DAF1DE]/80 leading-relaxed max-w-md">${item.review || item.quote}</td>
-          <td class="py-3 px-4">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${
-              item.permission_confirmed !== false ? 'bg-[#235347]/60 text-[#DAF1DE] border border-[#8EB69B]/40' : 'bg-[#051F20] text-rose-300 border border-[#235347]'
+          <td class="py-3.5 px-4 text-emerald-700 font-semibold">${item.company || item.organization || '-'}</td>
+          <td class="py-3.5 px-4 text-slate-600 leading-relaxed max-w-md">${item.review || item.quote}</td>
+          <td class="py-3.5 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+              item.permission_confirmed !== false ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-600 border border-rose-200'
             }">
               ${item.permission_confirmed !== false ? 'Terkonfirmasi' : 'Belum Izin'}
             </span>
           </td>
-          <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
-            <button class="edit-t-btn px-2.5 py-1 rounded bg-[#163832] hover:bg-[#235347] text-[#DAF1DE] text-[10px] font-bold border border-[#235347]" data-idx="${idx}">
+          <td class="py-3.5 px-4 text-right space-x-2 whitespace-nowrap">
+            <button class="edit-t-btn px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 text-xs font-semibold border border-slate-200 shadow-xs transition-colors cursor-pointer" data-idx="${idx}">
               Edit
             </button>
-            <button class="del-t-btn px-2.5 py-1 rounded bg-[#051F20] hover:bg-rose-950 text-rose-300 text-[10px] border border-[#235347]" data-idx="${idx}">
+            <button class="del-t-btn px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 text-xs font-semibold border border-rose-200 transition-colors shadow-xs cursor-pointer" data-idx="${idx}">
               Hapus
             </button>
           </td>
@@ -315,14 +319,25 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
 
       document.querySelectorAll<HTMLButtonElement>('.del-t-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
-          if (confirm('Hapus testimoni ini?')) {
-            const idx = Number(btn.dataset.idx);
-            const targetName = list[idx]?.name || list[idx]?.display_name;
+          const idx = Number(btn.dataset.idx);
+          const target = list[idx];
+          const targetName = target?.name || target?.display_name;
+          const confirmed = await (window as any).showAdminConfirm?.({
+            title: 'Hapus Testimoni Klien',
+            message: `Apakah Anda yakin ingin menghapus testimoni dari "${targetName || 'klien ini'}"? Tindakan ini tidak dapat dibatalkan.`,
+            type: 'delete',
+            confirmText: 'Ya, Hapus Testimoni'
+          });
+          if (confirmed !== false) {
             list.splice(idx, 1);
             saveTestis(list);
             if (targetName) {
               await deleteTestimonialFromSupabase(targetName);
             }
+            (window as any).showAdminNotification?.(
+              'Testimoni Dihapus',
+              `Testimoni dari "${targetName || ''}" berhasil dihapus dari sistem.`
+            );
           }
         });
       });
@@ -348,6 +363,17 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
       const list = getTestis();
       const idx = Number((document.getElementById('testi-idx') as HTMLInputElement).value);
       const name = (document.getElementById('t-name') as HTMLInputElement).value;
+
+      const confirmed = await (window as any).showAdminConfirm?.({
+        title: idx >= 0 ? 'Konfirmasi Simpan Testimoni' : 'Konfirmasi Tambah Testimoni',
+        message: idx >= 0 
+          ? `Apakah Anda yakin ingin menyimpan perubahan testimoni dari "${name}"?`
+          : `Apakah Anda yakin ingin menambahkan testimoni baru dari "${name}"?`,
+        type: 'save',
+        confirmText: idx >= 0 ? 'Ya, Simpan Perubahan' : 'Ya, Tambah Testimoni'
+      });
+      if (confirmed === false) return;
+
       const role = (document.getElementById('t-role') as HTMLInputElement).value;
       const org = (document.getElementById('t-org') as HTMLInputElement).value;
       const tag = (document.getElementById('t-tag') as HTMLInputElement).value || 'Corporate Outbound';
@@ -391,6 +417,11 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
         alertBox.textContent = '✓ Testimoni berhasil disimpan ke Front-End & Supabase!';
         setTimeout(() => alertBox.classList.add('hidden'), 2500);
       }
+
+      (window as any).showAdminNotification?.(
+        'Testimoni Berhasil Disimpan!',
+        `Data testimoni dari "${name}" berhasil disimpan dan disinkronkan ke Supabase.`
+      );
     });
   </script>
 </AdminLayout>

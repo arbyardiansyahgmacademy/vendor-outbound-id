@@ -44,54 +44,297 @@
     background: #C3121E;
   }
 
-  /* Admin Dashboard Theme Override (Pine & Sage Palette: #051F20, #0B2B26, #163832, #235347, #8EB69B, #DAF1DE) */
+  /* Admin Dashboard Theme Override (Elegant Green Sidebar + Clean Light Canvas) */
   body.admin-body {
-    background: #051F20 !important;
-    background-image: radial-gradient(circle at 50% 0%, rgba(35, 83, 71, 0.28) 0%, rgba(11, 43, 38, 0.6) 45%, #051F20 100%) !important;
-    color: #DAF1DE !important;
+    background: #F4F7F6 !important;
+    background-image: none !important;
+    color: #0F172A !important;
     height: 100vh !important;
     overflow: hidden !important;
   }
 
-  /* Hide scrollbar on sidebar & any element with .no-scrollbar */
-  .no-scrollbar::-webkit-scrollbar,
-  #admin-sidebar::-webkit-scrollbar {
-    display: none !important;
-    width: 0 !important;
-    height: 0 !important;
+  /* Admin Sidebar Custom Visible Scrollbar ("Button Scroll") */
+  #admin-sidebar-nav {
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: #235347 rgba(7, 43, 38, 0.4) !important;
   }
-  .no-scrollbar,
-  #admin-sidebar {
-    -ms-overflow-style: none !important;
-    scrollbar-width: none !important;
+  #admin-sidebar-nav::-webkit-scrollbar {
+    width: 6px !important;
+    display: block !important;
+  }
+  #admin-sidebar-nav::-webkit-scrollbar-track {
+    background: rgba(7, 43, 38, 0.4) !important;
+    border-radius: 9999px !important;
+  }
+  #admin-sidebar-nav::-webkit-scrollbar-thumb {
+    background: #235347 !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(142, 182, 155, 0.3) !important;
+  }
+  #admin-sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: #8EB69B !important;
   }
 
-  /* Admin Dashboard Light Green (Hijau Muda) Scrollbar */
-  body.admin-body,
-  body.admin-login-body {
-    scrollbar-color: #8EB69B #051F20;
-    scrollbar-width: thin;
+  /* Admin Main Canvas Light Theme Overrides (Matching DASHBOARD RINGKASAN) */
+  .admin-main {
+    background-color: #F4F7F6 !important;
+    color: #0F172A !important;
   }
-  body.admin-body ::-webkit-scrollbar,
-  body.admin-login-body ::-webkit-scrollbar {
-    width: 9px;
-    height: 9px;
+  .admin-main::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
   }
-  body.admin-body ::-webkit-scrollbar-track,
-  body.admin-login-body ::-webkit-scrollbar-track {
-    background: #051F20;
-    border-left: 1px solid #163832;
+  .admin-main::-webkit-scrollbar-track {
+    background: #F1F5F9;
   }
-  body.admin-body ::-webkit-scrollbar-thumb,
-  body.admin-login-body ::-webkit-scrollbar-thumb {
-    background: #8EB69B;
+  .admin-main::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
     border-radius: 9999px;
-    border: 2px solid #051F20;
   }
-  body.admin-body ::-webkit-scrollbar-thumb:hover,
-  body.admin-login-body ::-webkit-scrollbar-thumb:hover {
-    background: #DAF1DE;
-    box-shadow: 0 0 10px rgba(218, 241, 222, 0.7);
+  .admin-main::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+  }
+
+  /* Headings & Icons: Exactly matches DASHBOARD RINGKASAN */
+  .admin-main h1,
+  .admin-main h2,
+  .admin-main h3,
+  .admin-main h4 {
+    color: #0F172A !important; /* text-slate-900 */
+  }
+  .admin-main h1 i,
+  .admin-main h2 i,
+  .admin-main h3 i,
+  .admin-main h4 i {
+    color: #0A3832 !important; /* Deep forest green matching Dashboard Ringkasan */
+  }
+
+  /* Subtitles & Descriptions: text-slate-500 */
+  .admin-main p,
+  .admin-main .text-\[\#8EB69B\],
+  .admin-main .text-slate-500 {
+    color: #64748B !important; /* text-slate-500 */
+  }
+
+  /* Form Labels & Section Eyebrows */
+  .admin-main label,
+  .admin-main .text-\[11px\].font-bold.uppercase,
+  .admin-main .text-\[10px\].uppercase.font-bold {
+    color: #475569 !important; /* text-slate-600 */
+  }
+
+  /* Table data titles & text */
+  .admin-main table td.font-bold,
+  .admin-main table td .font-bold,
+  .admin-main table td.text-white,
+  .admin-main table td .text-white,
+  .admin-main table td.text-\[\#DAF1DE\],
+  .admin-main table td .text-\[\#DAF1DE\] {
+    color: #0F172A !important; /* text-slate-900 */
+  }
+  .admin-main table td.font-mono,
+  .admin-main table td .font-mono {
+    color: #64748B !important; /* text-slate-500 */
+  }
+
+  /* Universal text-white override: non-button text-white becomes slate-900 */
+  .admin-main .text-white:not(button):not(button *):not(a.bg-\[\#0A3832\]):not(a.bg-\[\#0A3832\] *):not([class*="cal-day-today"]):not([class*="cal-day-today"] *):not(.bg-\[\#0A3832\]):not(.bg-\[\#0A3832\] *):not(#admin-top-toast *):not(.badge-dark):not(.group:hover *):not([class*="group-hover:text-white"]):not(.group-hover\:text-white) {
+    color: #0F172A !important;
+  }
+
+  /* Card Icon Badges: Icon turns crisp pure white on card hover (prevents black/green clash) */
+  .admin-main .group:hover [class*="group-hover:text-white"],
+  .admin-main .group:hover [class*="group-hover:text-white"] i,
+  .admin-main .group:hover [class*="group-hover:bg-[#0A3832]"],
+  .admin-main .group:hover [class*="group-hover:bg-[#0A3832]"] i,
+  .admin-main a.group:hover [class*="w-9"] i,
+  .admin-main a.group:hover [class*="w-10"] i {
+    color: #FFFFFF !important;
+  }
+  .admin-main .group:hover [class*="group-hover:bg-[#0A3832]"] {
+    background-color: #0A3832 !important;
+  }
+
+  /* Transform dark card containers to clean premium white cards */
+  .admin-main .bg-\[\#0B2B26\],
+  .admin-main .bg-\[\#072522\],
+  .admin-main .bg-\[\#051F20\]\/90,
+  .admin-main .bg-\[\#051F20\]\/70 {
+    background-color: #FFFFFF !important;
+    border-color: #E2E8F0 !important;
+    color: #0F172A !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+  }
+  .admin-main .bg-\[\#051F20\] {
+    background-color: #F8FAFC !important;
+    border-color: #E2E8F0 !important;
+    color: #0F172A !important;
+  }
+
+  /* Form inputs & tables inside admin main */
+  .admin-main input:not([type="checkbox"]):not([type="radio"]),
+  .admin-main select,
+  .admin-main textarea {
+    background-color: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
+    color: #0F172A !important;
+  }
+  .admin-main input::placeholder,
+  .admin-main textarea::placeholder {
+    color: #94A3B8 !important; /* text-slate-400 */
+  }
+  .admin-main input:not([type="checkbox"]):not([type="radio"]):focus,
+  .admin-main select:focus,
+  .admin-main textarea:focus {
+    border-color: #059669 !important;
+    box-shadow: 0 0 0 1px #059669 !important;
+    outline: none !important;
+  }
+
+  .admin-main .border-\[\#235347\],
+  .admin-main .border-\[\#163832\],
+  .admin-main .border-\[\#072522\] {
+    border-color: #E2E8F0 !important;
+  }
+
+  /* Secondary button backgrounds */
+  .admin-main .bg-\[\#163832\] {
+    background-color: #F1F5F9 !important;
+    border-color: #CBD5E1 !important;
+    color: #1E293B !important;
+  }
+  .admin-main .bg-\[\#163832\]:hover {
+    background-color: #E2E8F0 !important;
+    color: #0F172A !important;
+  }
+
+  /* Table headers and rows */
+  .admin-main thead {
+    background-color: #F8FAFC !important;
+    border-color: #E2E8F0 !important;
+  }
+  .admin-main thead th {
+    color: #475569 !important;
+  }
+  .admin-main tbody tr {
+    border-color: #F1F5F9 !important;
+  }
+  .admin-main tbody tr:hover {
+    background-color: #F8FAFC !important;
+  }
+
+  /* Badges in tables */
+  .admin-main table span.bg-\[\#163832\],
+  .admin-main table span.bg-\[\#235347\]\/60 {
+    background-color: #F1F5F9 !important;
+    color: #334155 !important;
+    border-color: #E2E8F0 !important;
+  }
+  .admin-main table span.text-\[\#DAF1DE\] {
+    background-color: #ECFDF5 !important;
+    color: #047857 !important;
+    border-color: #A7F3D0 !important;
+  }
+
+  /* Action buttons in tables: clean white with slate text */
+  .admin-main table a.bg-\[\#163832\],
+  .admin-main table button.bg-\[\#163832\],
+  .admin-main table a.bg-\[\#051F20\],
+  .admin-main table button.bg-\[\#051F20\]:not(.del-p-btn):not(.del-svc-btn):not(.del-gal-btn):not(.del-b-btn):not(.del-f-btn):not(.del-t-btn):not(.btn-del-custom) {
+    background-color: #FFFFFF !important;
+    color: #334155 !important;
+    border-color: #CBD5E1 !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  }
+  .admin-main table a.bg-\[\#163832\]:hover,
+  .admin-main table button.bg-\[\#163832\]:hover,
+  .admin-main table a.bg-\[\#051F20\]:hover {
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+    border-color: #94A3B8 !important;
+  }
+
+  /* Delete buttons in tables: clean subtle rose */
+  .admin-main table .del-p-btn,
+  .admin-main table .del-svc-btn,
+  .admin-main table .del-gal-btn,
+  .admin-main table .del-b-btn,
+  .admin-main table .del-f-btn,
+  .admin-main table .del-t-btn,
+  .admin-main table .btn-del-custom,
+  .admin-main table [data-delete-foot],
+  .admin-main table [data-delete-nav] {
+    background-color: #FFF1F2 !important;
+    color: #E11D48 !important;
+    border-color: #FECDD3 !important;
+  }
+  .admin-main table .del-p-btn:hover,
+  .admin-main table .del-svc-btn:hover,
+  .admin-main table .del-gal-btn:hover,
+  .admin-main table .del-b-btn:hover,
+  .admin-main table .del-f-btn:hover,
+  .admin-main table .del-t-btn:hover,
+  .admin-main table .btn-del-custom:hover {
+    background-color: #FFE4E6 !important;
+    color: #BE123C !important;
+  }
+
+  /* Calendar date cells: ONLY today has green background! */
+  .admin-main #cal-dates-grid button {
+    background-color: transparent !important;
+    color: #334155 !important;
+  }
+  .admin-main #cal-dates-grid button:hover {
+    background-color: #F1F5F9 !important;
+    color: #0F172A !important;
+  }
+  .admin-main #cal-dates-grid button.cal-day-today,
+  .admin-main #cal-dates-grid button.cal-day-today * {
+    background-color: #0A3832 !important;
+    color: #FFFFFF !important;
+  }
+
+  /* ============================================================
+     ADMIN BUTTONS & TEXT COLOR FIXES
+     Ensure ANY button with green background has WHITE text & icon
+     ============================================================ */
+  .admin-main button.bg-\[\#0A3832\],
+  .admin-main a.bg-\[\#0A3832\],
+  .admin-main button.bg-\[\#DAF1DE\],
+  .admin-main a.bg-\[\#DAF1DE\],
+  .admin-main button.bg-emerald-600,
+  .admin-main a.bg-emerald-600,
+  .admin-main button.bg-emerald-700,
+  .admin-main a.bg-emerald-700 {
+    background-color: #0A3832 !important;
+    color: #FFFFFF !important;
+  }
+
+  .admin-main button.bg-\[\#0A3832\] *,
+  .admin-main a.bg-\[\#0A3832\] *,
+  .admin-main button.bg-\[\#DAF1DE\] *,
+  .admin-main a.bg-\[\#DAF1DE\] *,
+  .admin-main button.bg-emerald-600 *,
+  .admin-main a.bg-emerald-600 *,
+  .admin-main button.bg-emerald-700 *,
+  .admin-main a.bg-emerald-700 * {
+    color: #FFFFFF !important;
+  }
+
+  .admin-main button.bg-\[\#0A3832\]:hover,
+  .admin-main a.bg-\[\#0A3832\]:hover,
+  .admin-main button.bg-\[\#DAF1DE\]:hover,
+  .admin-main a.bg-\[\#DAF1DE\]:hover {
+    background-color: #0D4940 !important;
+    color: #FFFFFF !important;
+  }
+
+  .admin-main button.bg-\[\#0A3832\]:hover *,
+  .admin-main a.bg-\[\#0A3832\]:hover *,
+  .admin-main button.bg-\[\#DAF1DE\]:hover *,
+  .admin-main a.bg-\[\#DAF1DE\]:hover * {
+    color: #FFFFFF !important;
   }
 
   /* Admin Login Theme (Pine & Sage Palette) */

@@ -6,13 +6,13 @@ import { BLOG_POSTS } from '../../data/defaultContent';
 <AdminLayout title="Kelola Artikel Blog">
   <div class="space-y-6 text-left">
     
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#163832]">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
       <div>
-        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-white flex items-center gap-2.5">
-          <i class="fas fa-feather-alt text-[#DAF1DE]"></i>
+        <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-slate-900 flex items-center gap-2.5">
+          <i class="fas fa-feather-alt text-[#0A3832]"></i>
           <span>KELOLA ARTIKEL BLOG &amp; TIPS</span>
         </h1>
-        <p class="text-xs text-[#8EB69B] mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           Tulis, edit, pratinjau cuplikan SEO, dan atur status Draft/Published artikel karya Arby Ardiansyah (PRD Section 11.11).
         </p>
       </div>
@@ -20,9 +20,10 @@ import { BLOG_POSTS } from '../../data/defaultContent';
       <button
         id="add-post-btn"
         type="button"
-        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#DAF1DE] hover:bg-white text-[#051F20] font-bold text-xs uppercase tracking-wider shadow-glow-mint transition-all"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all hover:scale-105 cursor-pointer"
       >
-        <span>+ Tulis Artikel Baru</span>
+        <i class="fas fa-plus text-white"></i>
+        <span>Tulis Artikel Baru</span>
       </button>
     </div>
 
@@ -146,8 +147,11 @@ import { BLOG_POSTS } from '../../data/defaultContent';
             </div>
 
             <div class="flex items-center gap-3">
-              <button type="button" id="cancel-blog-btn" class="px-4 py-2 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#8EB69B] border border-[#235347] text-xs font-bold">Batal</button>
-              <button type="submit" class="px-5 py-2 rounded bg-[#DAF1DE] hover:bg-white text-[#051F20] font-bold text-xs uppercase shadow-glow-mint">Simpan Artikel</button>
+              <button type="button" id="cancel-blog-btn" class="px-4 py-2 rounded-xl bg-[#0B2B26] hover:bg-[#163832] text-[#8EB69B] border border-[#235347] text-xs font-bold">Batal</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase shadow-md cursor-pointer flex items-center gap-1.5">
+                <i class="fas fa-save text-white"></i>
+                <span class="text-white">Simpan Artikel</span>
+              </button>
             </div>
           </div>
         </form>
@@ -189,34 +193,34 @@ import { BLOG_POSTS } from '../../data/defaultContent';
       const list = getPosts();
 
       tbody.innerHTML = list.map((post: any, idx: number) => `
-        <tr class="hover:bg-[#163832]/50 transition-colors">
-          <td class="py-3 px-4 font-bold text-white max-w-sm">
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="py-3.5 px-4 font-bold text-slate-900 max-w-sm">
             <div class="flex items-center gap-2.5">
-              <img src="${post.thumbnailUrl || '/images/hero-bromo-sunrise.webp'}" alt="${post.title}" class="w-10 h-8 rounded object-cover border border-[#235347] flex-shrink-0" />
+              <img src="${post.thumbnailUrl || '/images/hero-bromo-sunrise.webp'}" alt="${post.title}" class="w-10 h-8 rounded-lg object-cover border border-slate-200 flex-shrink-0" />
               <div class="min-w-0">
-                <div class="truncate">${post.title}</div>
-                <div class="text-[10px] text-[#8EB69B] font-mono">/blog/${post.slug}</div>
+                <div class="truncate text-slate-900 font-bold">${post.title}</div>
+                <div class="text-[11px] text-slate-500 font-mono">/blog/${post.slug}</div>
               </div>
             </div>
           </td>
-          <td class="py-3 px-4 text-[#DAF1DE] font-semibold">${post.category}</td>
-          <td class="py-3 px-4 text-[#DAF1DE]/80">${post.authorName}</td>
-          <td class="py-3 px-4 text-[#8EB69B]">${post.readingTimeMinutes} mnt</td>
-          <td class="py-3 px-4">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${
-              post.status === 'draft' ? 'bg-[#051F20] text-[#8EB69B] border border-[#235347]' : 'bg-[#235347]/60 text-[#DAF1DE] border border-[#8EB69B]/40'
+          <td class="py-3.5 px-4 text-emerald-700 font-semibold">${post.category}</td>
+          <td class="py-3.5 px-4 text-slate-600">${post.authorName}</td>
+          <td class="py-3.5 px-4 text-slate-500 text-xs">${post.readingTimeMinutes} mnt</td>
+          <td class="py-3.5 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+              post.status === 'draft' ? 'bg-slate-100 text-slate-600 border border-slate-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
             }">
               ${post.status === 'draft' ? 'Draft' : 'Published'}
             </span>
           </td>
-          <td class="py-3 px-4 text-right space-x-2">
-            <a href="/blog/${post.slug}" target="_blank" class="px-2 py-1 rounded bg-[#051F20] text-[#DAF1DE] text-[10px] border border-[#235347]">
+          <td class="py-3.5 px-4 text-right space-x-2">
+            <a href="/blog/${post.slug}" target="_blank" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 text-xs font-semibold border border-slate-200 shadow-xs transition-colors">
               Lihat
             </a>
-            <button class="edit-b-btn px-2.5 py-1 rounded bg-[#163832] hover:bg-[#235347] text-[#DAF1DE] text-[10px] font-bold border border-[#235347]" data-idx="${idx}">
+            <button class="edit-b-btn px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 text-xs font-semibold border border-slate-200 shadow-xs transition-colors cursor-pointer" data-idx="${idx}">
               Edit
             </button>
-            <button class="del-b-btn px-2.5 py-1 rounded bg-[#051F20] hover:bg-rose-950 text-rose-300 text-[10px] border border-[#235347]" data-idx="${idx}">
+            <button class="del-b-btn px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 text-xs font-semibold border border-rose-200 transition-colors shadow-xs cursor-pointer" data-idx="${idx}">
               Hapus
             </button>
           </td>
@@ -279,14 +283,25 @@ import { BLOG_POSTS } from '../../data/defaultContent';
 
       document.querySelectorAll<HTMLButtonElement>('.del-b-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
-          if (confirm('Hapus artikel ini?')) {
-            const idx = Number(btn.dataset.idx);
-            const targetSlug = list[idx]?.slug;
+          const idx = Number(btn.dataset.idx);
+          const target = list[idx];
+          const confirmed = await (window as any).showAdminConfirm?.({
+            title: 'Hapus Artikel Blog',
+            message: `Apakah Anda yakin ingin menghapus artikel "${target?.title || 'ini'}"? Tindakan ini tidak dapat dibatalkan.`,
+            type: 'delete',
+            confirmText: 'Ya, Hapus Artikel'
+          });
+          if (confirmed !== false) {
+            const targetSlug = target?.slug;
             list.splice(idx, 1);
             savePosts(list);
             if (targetSlug) {
               await deleteBlogPostFromSupabase(targetSlug);
             }
+            (window as any).showAdminNotification?.(
+              'Artikel Dihapus',
+              `Artikel "${target?.title || ''}" berhasil dihapus dari sistem.`
+            );
           }
         });
       });
@@ -320,6 +335,17 @@ import { BLOG_POSTS } from '../../data/defaultContent';
       const list = getPosts();
       const idx = Number((document.getElementById('blog-idx') as HTMLInputElement).value);
       const title = (document.getElementById('b-title') as HTMLInputElement).value;
+
+      const confirmed = await (window as any).showAdminConfirm?.({
+        title: idx >= 0 ? 'Konfirmasi Simpan Artikel' : 'Konfirmasi Publikasi Artikel',
+        message: idx >= 0 
+          ? `Apakah Anda yakin ingin menyimpan perubahan pada artikel "${title}"?`
+          : `Apakah Anda yakin ingin menambahkan artikel baru "${title}"?`,
+        type: 'save',
+        confirmText: idx >= 0 ? 'Ya, Simpan Perubahan' : 'Ya, Tambah Artikel'
+      });
+      if (confirmed === false) return;
+
       const slug = (document.getElementById('b-slug') as HTMLInputElement).value;
       const category = (document.getElementById('b-category') as HTMLSelectElement).value;
       const answerFirst = (document.getElementById('b-answer-first') as HTMLTextAreaElement).value;
@@ -367,6 +393,11 @@ import { BLOG_POSTS } from '../../data/defaultContent';
         alertBox.textContent = '✓ Artikel berhasil disimpan ke Front-End & Supabase!';
         setTimeout(() => alertBox.classList.add('hidden'), 2500);
       }
+
+      (window as any).showAdminNotification?.(
+        'Artikel Berhasil Disimpan!',
+        `Artikel "${savedItem.title}" berhasil disimpan dan disinkronkan ke Supabase.`
+      );
     });
   </script>
 </AdminLayout>
