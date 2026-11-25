@@ -168,7 +168,7 @@ export async function syncTestimonialToSupabase(testi: any) {
       organization: testi.company || testi.organization || '',
       role: testi.role || '',
       quote: testi.review || testi.quote || 'Program outbound sangat memuaskan dan berkesan.',
-      avatar_url: testi.avatar || testi.avatar_url || '/images/author-artikel/author-artikel-arby-ardiansyah.webp',
+      avatar_url: testi.avatar || testi.avatar_url || '/images/author-artikel/author-artikel-arby-ardiansyah-fix.webp',
       rating: Number(testi.rating) || 5,
       permission_confirmed: testi.permission_confirmed !== false,
       status: testi.status || 'published'
@@ -506,7 +506,7 @@ export async function pullLatestFromSupabase() {
         canonicalUrl: b.canonical_url,
         publishedAt: b.published_at ? new Date(b.published_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Terbaru 2026',
         authorName: 'Arby Ardiansyah',
-        authorAvatar: '/images/author-artikel/author-artikel-arby-ardiansyah.webp'
+        authorAvatar: '/images/author-artikel/author-artikel-arby-ardiansyah-fix.webp'
       }));
       localStorage.setItem('vo_blog', JSON.stringify(formatted));
       localStorage.setItem('vo_blogs', JSON.stringify(formatted));

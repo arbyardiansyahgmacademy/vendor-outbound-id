@@ -23,56 +23,60 @@ const liShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUr
 
   <div class="flex items-center flex-wrap gap-2.5">
     
-    <!-- WhatsApp -->
+    <!-- WhatsApp (Solid Green) -->
     <a
       href={waShare}
       target="_blank"
       rel="noopener noreferrer"
-      class="px-3 py-1.5 rounded-md bg-emerald-600/80 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
+      class="px-3.5 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-md hover:-translate-y-0.5"
       aria-label="Bagikan ke WhatsApp"
     >
+      <i class="fab fa-whatsapp text-sm"></i>
       <span>WhatsApp</span>
     </a>
 
-    <!-- Facebook -->
+    <!-- Facebook (Solid Blue) -->
     <a
       href={fbShare}
       target="_blank"
       rel="noopener noreferrer"
-      class="px-3 py-1.5 rounded-md bg-blue-700/80 hover:bg-blue-600 text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
+      class="px-3.5 py-1.5 rounded-lg bg-[#1877F2] hover:bg-[#1466D2] text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-md hover:-translate-y-0.5"
       aria-label="Bagikan ke Facebook"
     >
+      <i class="fab fa-facebook-f text-sm"></i>
       <span>Facebook</span>
     </a>
 
-    <!-- X -->
+    <!-- X / Twitter (Solid Dark) -->
     <a
       href={xShare}
       target="_blank"
       rel="noopener noreferrer"
-      class="px-3 py-1.5 rounded-md bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
-      aria-label="Bagikan ke X"
+      class="px-3.5 py-1.5 rounded-lg bg-black hover:bg-stone-900 border border-white/20 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-md hover:-translate-y-0.5"
+      aria-label="Bagikan ke Twitter"
     >
-      <span>X</span>
+      <i class="fab fa-x-twitter text-sm"></i>
+      <span>Twitter</span>
     </a>
 
-    <!-- LinkedIn -->
+    <!-- LinkedIn (Solid Blue) -->
     <a
       href={liShare}
       target="_blank"
       rel="noopener noreferrer"
-      class="px-3 py-1.5 rounded-md bg-sky-700/80 hover:bg-sky-600 text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
+      class="px-3.5 py-1.5 rounded-lg bg-[#0A66C2] hover:bg-[#08529D] text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-md hover:-translate-y-0.5"
       aria-label="Bagikan ke LinkedIn"
     >
+      <i class="fab fa-linkedin-in text-sm"></i>
       <span>LinkedIn</span>
     </a>
 
-    <!-- Copy Link with Fallback -->
+    <!-- Copy Link (Solid Rose/Crimson) -->
     <button
       id="copy-link-btn"
       type="button"
       data-url={url}
-      class="px-3 py-1.5 rounded-md bg-rose-900/60 hover:bg-rose-800 text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5 transition-colors"
+      class="px-3.5 py-1.5 rounded-lg bg-[#E11D48] hover:bg-[#BE123C] text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-md hover:-translate-y-0.5"
       aria-label="Salin link artikel"
     >
       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

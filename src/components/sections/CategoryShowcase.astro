@@ -18,24 +18,24 @@ import { SERVICES } from '../../data/defaultContent';
     </div>
 
     <!-- Category Cards (Split layout with title on left and circular dish/photo on right) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
       {SERVICES.map((service) => (
         <a
           href={`/layanan/${service.slug}`}
-          class="group relative rounded-xl bg-gradient-to-r from-[#4A0308] to-[#69050F] border border-rose-700/40 hover:border-amber-400/60 p-5 sm:p-6 flex items-center justify-between gap-4 overflow-hidden shadow-card transition-all duration-300 hover:scale-[1.02]"
+          class="group relative rounded-2xl bg-gradient-to-r from-[#4A0308] to-[#69050F] border border-rose-700/40 hover:border-amber-400/60 p-4 sm:p-6 flex items-center justify-between gap-3 sm:gap-4 overflow-hidden shadow-card transition-all duration-300 hover:scale-[1.01] active:scale-[0.99]"
         >
           <!-- Left Text Content -->
-          <div class="space-y-2 z-10 max-w-[60%]">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-400/20">
+          <div class="space-y-1.5 sm:space-y-2 z-10 flex-1 min-w-0 pr-1 text-left">
+            <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-amber-400 bg-amber-500/15 px-2 py-0.5 rounded border border-amber-400/25 inline-block">
               Layanan Utama
             </span>
-            <h3 class="font-heading font-black text-lg sm:text-xl uppercase tracking-wider text-white group-hover:text-amber-300 transition-colors">
+            <h3 class="font-heading font-black text-sm sm:text-lg lg:text-xl uppercase tracking-wider text-white group-hover:text-amber-300 transition-colors leading-snug">
               {service.title}
             </h3>
-            <p class="text-xs text-rose-200/75 line-clamp-2">
+            <p class="text-[11px] sm:text-xs text-rose-200/75 line-clamp-2 leading-relaxed">
               {service.excerpt}
             </p>
-            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 pt-1 group-hover:translate-x-1 transition-transform">
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 pt-0.5 group-hover:translate-x-1 transition-transform">
               <span>Lihat Detail</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
@@ -44,7 +44,7 @@ import { SERVICES } from '../../data/defaultContent';
           </div>
 
           <!-- Right Circular Photo Cutout (Matching the dish thumbnail style in reference image) -->
-          <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1.5 bg-gradient-to-tr from-brand-700 to-amber-500/40 border border-rose-400/30 shadow-lg flex-shrink-0 group-hover:rotate-6 transition-transform duration-500">
+          <div class="relative w-20 h-20 sm:w-32 sm:h-32 rounded-full p-1 sm:p-1.5 bg-gradient-to-tr from-brand-700 to-amber-500/40 border border-rose-400/30 shadow-lg flex-shrink-0 group-hover:rotate-6 transition-transform duration-500">
             <img
               id={`cat-img-${service.slug}`}
               data-slug={service.slug}

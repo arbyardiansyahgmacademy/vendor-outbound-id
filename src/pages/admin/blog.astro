@@ -1,30 +1,151 @@
 ---
-import AdminLayout from '../../layouts/AdminLayout.astro';
-import { BLOG_POSTS } from '../../data/defaultContent';
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import { BLOG_POSTS } from "../../data/defaultContent";
 ---
 
 <AdminLayout title="Kelola Artikel Blog">
+  <!-- Load Mammoth.js for Word (.docx) Parsing Client-Side -->
+  <script is:inline src="/js/mammoth.browser.min.js"></script>
+
   <div class="space-y-6 text-left">
-    
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+    <!-- Top Action Bar -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
       <div>
         <h1 class="font-heading font-black text-2xl uppercase tracking-wider text-slate-900 flex items-center gap-2.5">
           <i class="fas fa-feather-alt text-[#0A3832]"></i>
           <span>KELOLA ARTIKEL BLOG &amp; TIPS</span>
         </h1>
         <p class="text-xs text-slate-500 mt-1">
-          Tulis, edit, pratinjau cuplikan SEO, dan atur status Draft/Published artikel karya Arby Ardiansyah (PRD Section 11.11).
+          Tulis, edit, impor file Word (.docx) &amp; Markdown (.md), dan unduh
+          template artikel karya Arby Ardiansyah.
         </p>
       </div>
 
-      <button
-        id="add-post-btn"
-        type="button"
-        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all hover:scale-105 cursor-pointer"
-      >
-        <i class="fas fa-plus text-white"></i>
-        <span>Tulis Artikel Baru</span>
-      </button>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Hidden file input for import -->
+        <input
+          type="file"
+          id="import-article-file"
+          accept=".docx,.doc,.md,.markdown,.txt"
+          class="hidden"
+        />
+
+        <button
+          id="btn-import-file"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs uppercase tracking-wider shadow-sm transition-all hover:scale-105 cursor-pointer"
+          title="Impor file artikel Word (.docx) atau Markdown (.md)"
+        >
+          <i class="fas fa-file-import text-stone-950"></i>
+          <span>Impor Word / MD</span>
+        </button>
+
+        <a
+          href="/templates/contoh-artikel-siap-impor.docx"
+          download="contoh-artikel-siap-impor.docx"
+          class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+          title="Unduh contoh artikel Word (.docx) siap impor untuk uji coba"
+        >
+          <i class="fas fa-file-download text-white text-sm"></i>
+          <span>Contoh Word Siap Impor</span>
+        </a>
+
+        <a
+          href="/templates/template-artikel-outbound.docx"
+          download="template-artikel-outbound.docx"
+          class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 text-xs font-bold border border-slate-200 shadow-xs transition-colors cursor-pointer"
+          title="Unduh template Microsoft Word (.docx) artikel outbound"
+        >
+          <i class="fas fa-file-word text-blue-600 text-sm"></i>
+          <span>Template Word</span>
+        </a>
+
+        <a
+          href="/templates/template-artikel-outbound.md"
+          download="template-artikel-outbound.md"
+          class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 text-xs font-bold border border-slate-200 shadow-xs transition-colors cursor-pointer"
+          title="Unduh template Markdown (.md) artikel outbound"
+        >
+          <i class="fab fa-markdown text-purple-600 text-sm"></i>
+          <span>Template MD</span>
+        </a>
+
+        <button
+          id="add-post-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all hover:scale-105 cursor-pointer"
+        >
+          <i class="fas fa-plus text-white"></i>
+          <span>Tulis Artikel Baru</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Importer & Template Guide Banner -->
+    <div
+      id="blog-import-banner"
+      class="rounded-2xl border border-[#235347] p-4 sm:p-5 shadow-lg text-white"
+      style="background: linear-gradient(135deg, #0A3832 0%, #0E463E 50%, #072B26 100%) !important;"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/40 flex items-center justify-center text-lg flex-shrink-0 mt-0.5">
+            <i class="fas fa-magic"></i>
+          </div>
+          <div>
+            <h3
+              class="font-heading font-bold text-sm uppercase tracking-wider flex items-center gap-2"
+              style="color: #ffffff !important;"
+            >
+              <span
+                class="text-white font-bold"
+                style="color: #ffffff !important;"
+              >
+                Fitur Impor Kilat Word (.docx) &amp; Markdown (.md)
+              </span>
+              <span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 font-mono font-normal">
+                Auto-Parser Active
+              </span>
+            </h3>
+            <p
+              class="text-xs mt-1 leading-relaxed text-white font-medium"
+              style="color: #ffffff !important;"
+            >
+              Unduh salah satu template di atas, ketik naskah artikel Anda, lalu
+              klik tombol{" "}
+              <strong
+                class="text-white font-bold"
+                style="color: #ffffff !important;"
+              >
+                Impor Word / MD
+              </strong>
+              . Sistem akan langsung mengekstrak Judul, Kategori, Ringkasan, dan
+              Isi Artikel secara instan dan otomatis membuat card serta halaman
+              detail artikel di front-end!
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <a
+            href="/templates/contoh-artikel-siap-impor.docx"
+            download="contoh-artikel-siap-impor.docx"
+            class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs border border-white/30 transition-all flex items-center gap-1.5"
+            style="color: #ffffff !important;"
+            title="Unduh contoh artikel Word siap diimpor"
+          >
+            <i class="fas fa-file-download text-amber-300"></i>
+            <span style="color: #ffffff !important;">Unduh Contoh Word</span>
+          </a>
+          <button
+            id="banner-import-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs uppercase tracking-wider shadow-md transition-all hover:scale-105 cursor-pointer flex items-center gap-1.5"
+          >
+            <i class="fas fa-file-upload"></i>
+            <span>Pilih File Sekarang</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <div id="blog-alert" class="hidden p-3 rounded-lg text-xs font-bold"></div>
@@ -43,7 +164,10 @@ import { BLOG_POSTS } from '../../data/defaultContent';
               <th class="py-3 px-4 text-right">Tindakan</th>
             </tr>
           </thead>
-          <tbody id="blog-tbody" class="divide-y divide-[#163832] text-[#DAF1DE]/90">
+          <tbody
+            id="blog-tbody"
+            class="divide-y divide-[#163832] text-[#DAF1DE]/90"
+          >
             <!-- Populated via script -->
           </tbody>
         </table>
@@ -51,31 +175,60 @@ import { BLOG_POSTS } from '../../data/defaultContent';
     </div>
 
     <!-- Modal Form (Blog Editor) -->
-    <dialog id="blog-modal" class="backdrop:bg-[#051F20]/80 bg-transparent p-4 max-w-2xl w-full mx-auto my-auto text-white focus:outline-none">
+    <dialog
+      id="blog-modal"
+      class="backdrop:bg-[#051F20]/80 bg-transparent p-4 max-w-2xl w-full mx-auto my-auto text-white focus:outline-none"
+    >
       <div class="rounded-2xl bg-[#163832] border border-[#235347] p-6 shadow-2xl space-y-4 text-left">
         <div class="flex items-center justify-between border-b border-[#235347] pb-3">
           <h3 class="font-heading font-black text-lg text-white uppercase tracking-wider">
             Editor Artikel Blog
           </h3>
-          <button id="close-blog-modal-btn" type="button" class="text-[#8EB69B] hover:text-white text-lg font-bold">✕</button>
+          <button
+            id="close-blog-modal-btn"
+            type="button"
+            class="text-[#8EB69B] hover:text-white text-lg font-bold"
+          >
+            ✕
+          </button>
         </div>
 
         <form id="blog-form" class="space-y-3.5">
           <input type="hidden" id="blog-idx" />
 
           <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] mb-1">Judul Artikel</label>
-            <input type="text" id="b-title" required class="w-full px-3 py-2 rounded bg-[#051F20]/90 border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]" />
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] mb-1">
+              Judul Artikel
+            </label>
+            <input
+              type="text"
+              id="b-title"
+              required
+              class="w-full px-3 py-2 rounded bg-[#051F20]/90 border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"
+            />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] mb-1">Slug URL</label>
-              <input type="text" id="b-slug" required class="w-full px-3 py-2 rounded bg-[#051F20]/90 border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]" />
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] mb-1">
+                Slug URL
+              </label>
+              <input
+                type="text"
+                id="b-slug"
+                required
+                class="w-full px-3 py-2 rounded bg-[#051F20]/90 border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"
+              />
             </div>
             <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] mb-1">Kategori</label>
-              <select id="b-category" required class="w-full px-3 py-2 rounded bg-[#051F20]/90 border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] mb-1">
+                Kategori
+              </label>
+              <select
+                id="b-category"
+                required
+                class="w-full px-3 py-2 rounded bg-[#051F20]/90 border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"
+              >
                 <option value="Panduan Outbound">Panduan Outbound</option>
                 <option value="Tips Gathering">Tips Gathering</option>
                 <option value="Info Lokasi">Info Lokasi</option>
@@ -93,7 +246,12 @@ import { BLOG_POSTS } from '../../data/defaultContent';
             </div>
             <div class="flex items-center gap-3">
               <div class="w-16 h-12 rounded-lg bg-[#0B2B26] border border-[#235347] overflow-hidden flex-shrink-0 flex items-center justify-center">
-                <img id="b-thumb-preview" src="/images/hero-bromo-sunrise.webp" alt="Thumb Preview" class="w-full h-full object-cover" />
+                <img
+                  id="b-thumb-preview"
+                  src="/images/hero-bromo-sunrise.webp"
+                  alt="Thumb Preview"
+                  class="w-full h-full object-cover"
+                />
               </div>
               <div class="flex-1 space-y-1.5">
                 <div class="flex gap-2">
@@ -106,15 +264,44 @@ import { BLOG_POSTS } from '../../data/defaultContent';
                   <label class="px-3 py-1.5 rounded-lg bg-[#163832] hover:bg-[#235347] text-[#DAF1DE] text-xs font-bold border border-[#235347] cursor-pointer flex items-center gap-1.5 transition-all">
                     <i class="fas fa-upload text-[11px]"></i>
                     <span>Upload</span>
-                    <input type="file" id="b-thumb-file" accept="image/*" class="hidden" />
+                    <input
+                      type="file"
+                      id="b-thumb-file"
+                      accept="image/*"
+                      class="hidden"
+                    />
                   </label>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
                   <span class="text-[#8EB69B]">Preset:</span>
-                  <button type="button" class="btn-bthumb-preset px-2 py-0.5 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#DAF1DE] border border-[#235347]" data-val="/images/hero-bromo-sunrise.webp">Bromo Sunrise</button>
-                  <button type="button" class="btn-bthumb-preset px-2 py-0.5 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#DAF1DE] border border-[#235347]" data-val="/images/hero/hero-outbound.webp">Hero Outbound</button>
-                  <button type="button" class="btn-bthumb-preset px-2 py-0.5 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#DAF1DE] border border-[#235347]" data-val="/images/about/team-fasilitator.webp">Tim Fasilitator</button>
-                  <button type="button" class="btn-bthumb-preset px-2 py-0.5 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#DAF1DE] border border-[#235347]" data-val="/images/destinasi/coban-rondo.webp">Coban Rondo</button>
+                  <button
+                    type="button"
+                    class="btn-bthumb-preset px-2 py-0.5 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#DAF1DE] border border-[#235347]"
+                    data-val="/images/hero-bromo-sunrise.webp"
+                  >
+                    Bromo Sunrise
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-bthumb-preset px-2 py-0.5 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#DAF1DE] border border-[#235347]"
+                    data-val="/images/hero/hero-outbound.webp"
+                  >
+                    Hero Outbound
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-bthumb-preset px-2 py-0.5 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#DAF1DE] border border-[#235347]"
+                    data-val="/images/about/team-fasilitator.webp"
+                  >
+                    Tim Fasilitator
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-bthumb-preset px-2 py-0.5 rounded bg-[#0B2B26] hover:bg-[#163832] text-[#DAF1DE] border border-[#235347]"
+                    data-val="/images/destinasi/coban-rondo.webp"
+                  >
+                    Coban Rondo
+                  </button>
                 </div>
               </div>
             </div>
@@ -124,31 +311,166 @@ import { BLOG_POSTS } from '../../data/defaultContent';
             <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] mb-1">
               Answer-First Box (Ringkasan Inti Jawaban Cepat)
             </label>
-            <textarea id="b-answer-first" rows="2" placeholder="Jawaban langsung terhadap pertanyaan utama (40-80 kata)..." class="w-full px-3 py-2 rounded bg-[#051F20]/90 border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"></textarea>
+            <textarea
+              id="b-answer-first"
+              rows="2"
+              placeholder="Jawaban langsung terhadap pertanyaan utama (40-80 kata)..."
+              class="w-full px-3 py-2 rounded bg-[#051F20]/90 border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"
+            ></textarea>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] mb-1">Ringkasan / Excerpt</label>
-            <textarea id="b-excerpt" rows="2" required class="w-full px-3 py-2 rounded bg-[#051F20]/90 border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"></textarea>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] mb-1">
+              Ringkasan / Excerpt
+            </label>
+            <textarea
+              id="b-excerpt"
+              rows="2"
+              required
+              class="w-full px-3 py-2 rounded bg-[#051F20]/90 border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"
+            ></textarea>
+          </div>
+
+          <!-- Sisipkan Box Baca Juga Dropdown Selector -->
+          <div class="p-3 rounded-xl bg-[#051F20] border border-[#235347] space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] flex items-center gap-1.5">
+                <i class="fas fa-book-open text-amber-400"></i>
+                <span>Sisipkan Box "Baca Juga" ke Isi Artikel</span>
+              </label>
+              <span class="text-[10px] text-[#8EB69B]">
+                Pilih artikel rujukan (Dropdown)
+              </span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select
+                id="b-baca-juga-select"
+                class="flex-1 px-3 py-2 rounded-lg bg-[#0B2B26] border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"
+              >
+                <!-- Populated dynamically via script -->
+              </select>
+              <button
+                type="button"
+                id="btn-insert-baca-juga"
+                class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                title="Sisipkan box Baca Juga ke dalam naskah artikel"
+              >
+                <i class="fas fa-plus-circle"></i>
+                <span>Sisipkan ke Artikel</span>
+              </button>
+            </div>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] mb-1">Isi Konten (Format Markdown)</label>
-            <textarea id="b-body" rows="6" required class="w-full px-3 py-2 rounded bg-[#051F20]/90 border border-[#235347] text-white text-xs font-mono focus:outline-none focus:border-[#8EB69B]"></textarea>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] mb-1">
+              Isi Konten (Format Markdown &amp; HTML)
+            </label>
+            <textarea
+              id="b-body"
+              rows="6"
+              required
+              class="w-full px-3 py-2 rounded bg-[#051F20]/90 border border-[#235347] text-white text-xs font-mono focus:outline-none focus:border-[#8EB69B]"
+            ></textarea>
+          </div>
+
+          <!-- 3 Pertanyaan & Jawaban FAQ Accordion -->
+          <div class="p-3.5 rounded-xl bg-[#051F20] border border-[#235347] space-y-3">
+            <div class="flex items-center justify-between border-b border-[#163832] pb-2">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#DAF1DE] flex items-center gap-1.5">
+                <i class="fas fa-circle-question text-emerald-400"></i>
+                <span>
+                  3 Pertanyaan Sering Diajukan (FAQ Accordion Buka-Tutup)
+                </span>
+              </label>
+              <span class="text-[10px] text-emerald-300 font-mono">
+                3 Pertanyaan Wajib
+              </span>
+            </div>
+
+            <!-- FAQ 1 -->
+            <div class="space-y-1">
+              <label class="block text-[10px] font-bold uppercase text-amber-400">
+                FAQ 1: Pertanyaan &amp; Jawaban
+              </label>
+              <input
+                type="text"
+                id="b-faq-q1"
+                placeholder="Pertanyaan 1 (misal: Berapa jumlah minimum dan maksimum peserta gathering?)"
+                class="w-full px-3 py-1.5 rounded-lg bg-[#0B2B26] border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"
+              />
+              <textarea
+                id="b-faq-a1"
+                rows="2"
+                placeholder="Jawaban 1..."
+                class="w-full px-3 py-1.5 rounded-lg bg-[#0B2B26] border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"
+              ></textarea>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="space-y-1">
+              <label class="block text-[10px] font-bold uppercase text-amber-400">
+                FAQ 2: Pertanyaan &amp; Jawaban
+              </label>
+              <input
+                type="text"
+                id="b-faq-q2"
+                placeholder="Pertanyaan 2 (misal: Apakah paket outbound sudah mencakup transportasi &amp; akomodasi all-in?)"
+                class="w-full px-3 py-1.5 rounded-lg bg-[#0B2B26] border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"
+              />
+              <textarea
+                id="b-faq-a2"
+                rows="2"
+                placeholder="Jawaban 2..."
+                class="w-full px-3 py-1.5 rounded-lg bg-[#0B2B26] border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"
+              ></textarea>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="space-y-1">
+              <label class="block text-[10px] font-bold uppercase text-amber-400">
+                FAQ 3: Pertanyaan &amp; Jawaban
+              </label>
+              <input
+                type="text"
+                id="b-faq-q3"
+                placeholder="Pertanyaan 3 (misal: Bagaimana rencana cadangan jika cuaca mendadak hujan saat sesi outdoor?)"
+                class="w-full px-3 py-1.5 rounded-lg bg-[#0B2B26] border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"
+              />
+              <textarea
+                id="b-faq-a3"
+                rows="2"
+                placeholder="Jawaban 3..."
+                class="w-full px-3 py-1.5 rounded-lg bg-[#0B2B26] border border-[#235347] text-white text-xs focus:outline-none focus:border-[#8EB69B]"
+              ></textarea>
+            </div>
           </div>
 
           <div class="flex items-center justify-between pt-3 border-t border-[#235347]">
             <div class="flex items-center gap-2">
-              <label class="text-xs text-[#8EB69B] font-bold">Status Publikasi:</label>
-              <select id="b-status" class="px-2 py-1 rounded bg-[#051F20] border border-[#235347] text-[#DAF1DE] text-xs font-bold">
+              <label class="text-xs text-[#8EB69B] font-bold">
+                Status Publikasi:
+              </label>
+              <select
+                id="b-status"
+                class="px-2 py-1 rounded bg-[#051F20] border border-[#235347] text-[#DAF1DE] text-xs font-bold"
+              >
                 <option value="published">Published</option>
                 <option value="draft">Draft</option>
               </select>
             </div>
 
             <div class="flex items-center gap-3">
-              <button type="button" id="cancel-blog-btn" class="px-4 py-2 rounded-xl bg-[#0B2B26] hover:bg-[#163832] text-[#8EB69B] border border-[#235347] text-xs font-bold">Batal</button>
-              <button type="submit" class="px-5 py-2 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase shadow-md cursor-pointer flex items-center gap-1.5">
+              <button
+                type="button"
+                id="cancel-blog-btn"
+                class="px-4 py-2 rounded-xl bg-[#0B2B26] hover:bg-[#163832] text-[#8EB69B] border border-[#235347] text-xs font-bold"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                class="px-5 py-2 rounded-xl bg-[#0A3832] hover:bg-[#0D4940] text-white font-bold text-xs uppercase shadow-md cursor-pointer flex items-center gap-1.5"
+              >
                 <i class="fas fa-save text-white"></i>
                 <span class="text-white">Simpan Artikel</span>
               </button>
@@ -157,46 +479,128 @@ import { BLOG_POSTS } from '../../data/defaultContent';
         </form>
       </div>
     </dialog>
-
   </div>
 
   <script>
-    import { BLOG_POSTS } from '../../data/defaultContent';
-    import { syncBlogPostToSupabase, deleteBlogPostFromSupabase } from '../../lib/supabaseSync';
+    import { BLOG_POSTS } from "../../data/defaultContent";
+    import {
+      syncBlogPostToSupabase,
+      deleteBlogPostFromSupabase,
+    } from "../../lib/supabaseSync";
 
-    const tbody = document.getElementById('blog-tbody');
-    const modal = document.getElementById('blog-modal') as HTMLDialogElement | null;
-    const form = document.getElementById('blog-form') as HTMLFormElement | null;
-    const alertBox = document.getElementById('blog-alert');
-    const titleInput = document.getElementById('b-title') as HTMLInputElement | null;
-    const slugInput = document.getElementById('b-slug') as HTMLInputElement | null;
+    const tbody = document.getElementById("blog-tbody");
+    const modal = document.getElementById(
+      "blog-modal",
+    ) as HTMLDialogElement | null;
+    const form = document.getElementById("blog-form") as HTMLFormElement | null;
+    const alertBox = document.getElementById("blog-alert");
+    const titleInput = document.getElementById(
+      "b-title",
+    ) as HTMLInputElement | null;
+    const slugInput = document.getElementById(
+      "b-slug",
+    ) as HTMLInputElement | null;
+    const importFileInput = document.getElementById(
+      "import-article-file",
+    ) as HTMLInputElement | null;
+    const btnImport = document.getElementById("btn-import-file");
+    const bannerImportBtn = document.getElementById("banner-import-btn");
 
     function getPosts() {
-      const stored = localStorage.getItem('vo_blog');
+      const stored =
+        localStorage.getItem("vo_blog") || localStorage.getItem("vo_blogs");
       return stored ? JSON.parse(stored) : BLOG_POSTS;
     }
 
     function savePosts(list: any[]) {
-      localStorage.setItem('vo_blog', JSON.stringify(list));
-      localStorage.setItem('vo_blogs', JSON.stringify(list));
-      window.dispatchEvent(new CustomEvent('vo_content_updated', { detail: { key: 'vo_blog', data: list } }));
-      window.dispatchEvent(new Event('storage'));
+      localStorage.setItem("vo_blog", JSON.stringify(list));
+      localStorage.setItem("vo_blogs", JSON.stringify(list));
+      window.dispatchEvent(
+        new CustomEvent("vo_content_updated", {
+          detail: { key: "vo_blog", data: list },
+        }),
+      );
+      window.dispatchEvent(new Event("storage"));
       try {
-        const bc = new BroadcastChannel('vo_sync_channel');
-        bc.postMessage({ type: 'VO_UPDATED', key: 'vo_blog', data: list });
+        const bc = new BroadcastChannel("vo_sync_channel");
+        bc.postMessage({ type: "VO_UPDATED", key: "vo_blog", data: list });
       } catch (e) {}
       renderTable();
     }
+
+    function populateBacaJugaSelect() {
+      const select = document.getElementById('b-baca-juga-select') as HTMLSelectElement | null;
+      if (!select) return;
+      const posts = getPosts();
+      select.innerHTML = posts.map((p: any) => `
+        <option value="${p.slug}">${p.title} (${p.category || 'Artikel'})</option>
+      `).join('');
+    }
+    (window as any).populateBacaJugaSelect = populateBacaJugaSelect;
+
+    const thumbInput = document.getElementById('b-thumb') as HTMLInputElement | null;
+    const thumbPreview = document.getElementById('b-thumb-preview') as HTMLImageElement | null;
+    const thumbFile = document.getElementById('b-thumb-file') as HTMLInputElement | null;
+
+    thumbInput?.addEventListener('input', () => {
+      if (thumbPreview) thumbPreview.src = thumbInput.value || '';
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.btn-bthumb-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-val');
+        if (val) {
+          if (thumbInput) thumbInput.value = val;
+          if (thumbPreview) thumbPreview.src = val;
+        }
+      });
+    });
+
+    thumbFile?.addEventListener('change', () => {
+      const file = thumbFile.files?.[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const res = e.target?.result as string;
+          if (thumbInput) thumbInput.value = res;
+          if (thumbPreview) thumbPreview.src = res;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById('btn-insert-baca-juga')?.addEventListener('click', () => {
+      const select = document.getElementById('b-baca-juga-select') as HTMLSelectElement | null;
+      if (!select) return;
+      const slug = select.value;
+      const posts = getPosts();
+      const targetPost = posts.find((p: any) => p.slug === slug);
+      if (!targetPost) return;
+
+      const boxHtml = `\n<!-- BACA JUGA BOX -->\n<div class="baca-juga-box">\n<div class="icon"><i class="fas fa-book-open"></i></div>\n<div class="thumb">\n<img src="${targetPost.thumbnailUrl || '/images/hero-bromo-sunrise.webp'}" alt="${targetPost.title}" loading="lazy">\n</div>\n<div class="content">\n<div class="label">${targetPost.category || 'Rekomendasi Bacaan'}</div>\n<h4><a href="/blog/${targetPost.slug}">${targetPost.title}</a></h4>\n<p>${targetPost.excerpt || ''}</p>\n</div>\n</div>\n`;
+
+      const bodyEl = document.getElementById('b-body') as HTMLTextAreaElement | null;
+      if (bodyEl) {
+        const start = bodyEl.selectionStart || bodyEl.value.length;
+        bodyEl.value = bodyEl.value.substring(0, start) + boxHtml + bodyEl.value.substring(start);
+        (window as any).showAdminNotification?.(
+          'Box Baca Juga Disisipkan',
+          `Tautan rujukan "${targetPost.title}" berhasil disisipkan ke isi artikel.`
+        );
+      }
+    });
 
     function renderTable() {
       if (!tbody) return;
       const list = getPosts();
 
-      tbody.innerHTML = list.map((post: any, idx: number) => `
+      tbody.innerHTML = list
+        .map(
+          (post: any, idx: number) => `
         <tr class="hover:bg-slate-50 transition-colors">
           <td class="py-3.5 px-4 font-bold text-slate-900 max-w-sm">
             <div class="flex items-center gap-2.5">
-              <img src="${post.thumbnailUrl || '/images/hero-bromo-sunrise.webp'}" alt="${post.title}" class="w-10 h-8 rounded-lg object-cover border border-slate-200 flex-shrink-0" />
+              <img src="${post.thumbnailUrl || "/images/hero-bromo-sunrise.webp"}" alt="${post.title}" class="w-10 h-8 rounded-lg object-cover border border-slate-200 flex-shrink-0" />
               <div class="min-w-0">
                 <div class="truncate text-slate-900 font-bold">${post.title}</div>
                 <div class="text-[11px] text-slate-500 font-mono">/blog/${post.slug}</div>
@@ -204,13 +608,15 @@ import { BLOG_POSTS } from '../../data/defaultContent';
             </div>
           </td>
           <td class="py-3.5 px-4 text-emerald-700 font-semibold">${post.category}</td>
-          <td class="py-3.5 px-4 text-slate-600">${post.authorName}</td>
-          <td class="py-3.5 px-4 text-slate-500 text-xs">${post.readingTimeMinutes} mnt</td>
+          <td class="py-3.5 px-4 text-slate-600">${post.authorName || "Arby Ardiansyah"}</td>
+          <td class="py-3.5 px-4 text-slate-500 text-xs">${post.readingTimeMinutes || "5"} mnt</td>
           <td class="py-3.5 px-4">
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-              post.status === 'draft' ? 'bg-slate-100 text-slate-600 border border-slate-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+              post.status === "draft"
+                ? "bg-slate-100 text-slate-600 border border-slate-200"
+                : "bg-emerald-50 text-emerald-700 border border-emerald-200"
             }">
-              ${post.status === 'draft' ? 'Draft' : 'Published'}
+              ${post.status === "draft" ? "Draft" : "Published"}
             </span>
           </td>
           <td class="py-3.5 px-4 text-right space-x-2">
@@ -225,38 +631,9 @@ import { BLOG_POSTS } from '../../data/defaultContent';
             </button>
           </td>
         </tr>
-      `).join('');
-
-      const thumbInput = document.getElementById('b-thumb') as HTMLInputElement | null;
-      const thumbPreview = document.getElementById('b-thumb-preview') as HTMLImageElement | null;
-      const thumbFile = document.getElementById('b-thumb-file') as HTMLInputElement | null;
-
-      thumbInput?.addEventListener('input', () => {
-        if (thumbPreview) thumbPreview.src = thumbInput.value || '';
-      });
-
-      document.querySelectorAll<HTMLButtonElement>('.btn-bthumb-preset').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const val = btn.getAttribute('data-val');
-          if (val) {
-            if (thumbInput) thumbInput.value = val;
-            if (thumbPreview) thumbPreview.src = val;
-          }
-        });
-      });
-
-      thumbFile?.addEventListener('change', () => {
-        const file = thumbFile.files?.[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            const res = e.target?.result as string;
-            if (thumbInput) thumbInput.value = res;
-            if (thumbPreview) thumbPreview.src = res;
-          };
-          reader.readAsDataURL(file);
-        }
-      });
+      `,
+        )
+        .join("");
 
       document.querySelectorAll<HTMLButtonElement>('.edit-b-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -272,6 +649,17 @@ import { BLOG_POSTS } from '../../data/defaultContent';
             (document.getElementById('b-body') as HTMLTextAreaElement).value = item.body;
             (document.getElementById('b-status') as HTMLSelectElement).value = item.status || 'published';
 
+            // Populate FAQs
+            const faqs = item.faqs || [];
+            (document.getElementById('b-faq-q1') as HTMLInputElement).value = faqs[0]?.question || 'Berapa jumlah minimum dan maksimum peserta untuk gathering di Provider Outbound?';
+            (document.getElementById('b-faq-a1') as HTMLTextAreaElement).value = faqs[0]?.answer || 'Layanan kami fleksibel mulai dari rombongan skala kecil 20 peserta, medium 50-100 orang, hingga mega-gathering korporasi di atas 500 orang dengan manajemen logistik profesional.';
+            (document.getElementById('b-faq-q2') as HTMLInputElement).value = faqs[1]?.question || 'Apakah paket outbound Provider Outbound sudah mencakup transportasi dan akomodasi all-in?';
+            (document.getElementById('b-faq-a2') as HTMLTextAreaElement).value = faqs[1]?.answer || 'Ya, kami menyediakan paket lengkap All-In mulai dari bus pariwisata eksekutif, rekomendasi hotel/resort/glamping, katering prasmanan, fasilitator berlisensi BNSP, sound system, perizinan, hingga dokumentasi foto dan video drone.';
+            (document.getElementById('b-faq-q3') as HTMLInputElement).value = faqs[2]?.question || 'Bagaimana rencana cadangan jika cuaca mendadak hujan saat sesi outdoor?';
+            (document.getElementById('b-faq-a3') as HTMLTextAreaElement).value = faqs[2]?.answer || 'Seluruh venue rekanan kami memiliki pendopo atau ballroom semi-indoor. Fasilitator kami telah tersertifikasi untuk menjalankan contingency plan berupa indoor dynamic games berenergi tinggi tanpa mengurangi esensi pembelajaran.';
+
+            populateBacaJugaSelect();
+
             const th = item.thumbnailUrl || '/images/hero-bromo-sunrise.webp';
             if (thumbInput) thumbInput.value = th;
             if (thumbPreview) thumbPreview.src = th;
@@ -281,103 +669,584 @@ import { BLOG_POSTS } from '../../data/defaultContent';
         });
       });
 
-      document.querySelectorAll<HTMLButtonElement>('.del-b-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const idx = Number(btn.dataset.idx);
-          const target = list[idx];
-          const confirmed = await (window as any).showAdminConfirm?.({
-            title: 'Hapus Artikel Blog',
-            message: `Apakah Anda yakin ingin menghapus artikel "${target?.title || 'ini'}"? Tindakan ini tidak dapat dibatalkan.`,
-            type: 'delete',
-            confirmText: 'Ya, Hapus Artikel'
-          });
-          if (confirmed !== false) {
-            const targetSlug = target?.slug;
-            list.splice(idx, 1);
-            savePosts(list);
-            if (targetSlug) {
-              await deleteBlogPostFromSupabase(targetSlug);
+      document
+        .querySelectorAll<HTMLButtonElement>(".del-b-btn")
+        .forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const idx = Number(btn.dataset.idx);
+            const target = list[idx];
+            const confirmed = await (window as any).showAdminConfirm?.({
+              title: "Hapus Artikel Blog",
+              message: `Apakah Anda yakin ingin menghapus artikel "${target?.title || "ini"}"? Tindakan ini tidak dapat dibatalkan.`,
+              type: "delete",
+              confirmText: "Ya, Hapus Artikel",
+            });
+            if (confirmed !== false) {
+              const targetSlug = target?.slug;
+              list.splice(idx, 1);
+              savePosts(list);
+              if (targetSlug) {
+                await deleteBlogPostFromSupabase(targetSlug);
+              }
+              (window as any).showAdminNotification?.(
+                "Artikel Dihapus",
+                `Artikel "${target?.title || ""}" berhasil dihapus dari sistem.`,
+              );
             }
-            (window as any).showAdminNotification?.(
-              'Artikel Dihapus',
-              `Artikel "${target?.title || ''}" berhasil dihapus dari sistem.`
-            );
-          }
+          });
         });
-      });
     }
 
     renderTable();
 
     // Auto-generate slug when title typed
-    titleInput?.addEventListener('input', () => {
-      const idx = (document.getElementById('blog-idx') as HTMLInputElement).value;
-      if (idx === '-1' && slugInput) {
-        slugInput.value = titleInput.value.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
+    titleInput?.addEventListener("input", () => {
+      const idx = (document.getElementById("blog-idx") as HTMLInputElement)
+        .value;
+      if (idx === "-1" && slugInput) {
+        slugInput.value = titleInput.value
+          .toLowerCase()
+          .replace(/[^\w\s-]/g, "")
+          .replace(/\s+/g, "-");
       }
     });
 
-    document.getElementById('add-post-btn')?.addEventListener('click', () => {
+    document.getElementById("add-post-btn")?.addEventListener("click", () => {
       form?.reset();
-      (document.getElementById('blog-idx') as HTMLInputElement).value = '-1';
-      const thInp = document.getElementById('b-thumb') as HTMLInputElement | null;
-      const thPrev = document.getElementById('b-thumb-preview') as HTMLImageElement | null;
-      if (thInp) thInp.value = '/images/hero-bromo-sunrise.webp';
-      if (thPrev) thPrev.src = '/images/hero-bromo-sunrise.webp';
+      (document.getElementById("blog-idx") as HTMLInputElement).value = "-1";
+      const thInp = document.getElementById(
+        "b-thumb",
+      ) as HTMLInputElement | null;
+      const thPrev = document.getElementById(
+        "b-thumb-preview",
+      ) as HTMLImageElement | null;
+      if (thInp) thInp.value = "/images/hero-bromo-sunrise.webp";
+      if (thPrev) thPrev.src = "/images/hero-bromo-sunrise.webp";
+
+      // Default 3 FAQs for new article
+      (document.getElementById("b-faq-q1") as HTMLInputElement).value =
+        "Berapa jumlah minimum dan maksimum peserta untuk gathering di Provider Outbound?";
+      (document.getElementById("b-faq-a1") as HTMLTextAreaElement).value =
+        "Layanan kami fleksibel mulai dari rombongan skala kecil 20 peserta, medium 50-100 orang, hingga mega-gathering korporasi di atas 500 orang dengan manajemen logistik profesional.";
+      (document.getElementById("b-faq-q2") as HTMLInputElement).value =
+        "Apakah paket outbound Provider Outbound sudah mencakup transportasi dan akomodasi all-in?";
+      (document.getElementById("b-faq-a2") as HTMLTextAreaElement).value =
+        "Ya, kami menyediakan paket lengkap All-In mulai dari bus pariwisata eksekutif, rekomendasi hotel/resort/glamping, katering prasmanan, fasilitator berlisensi BNSP, sound system, perizinan, hingga dokumentasi foto dan video drone.";
+      (document.getElementById("b-faq-q3") as HTMLInputElement).value =
+        "Bagaimana rencana cadangan jika cuaca mendadak hujan saat sesi outdoor?";
+      (document.getElementById("b-faq-a3") as HTMLTextAreaElement).value =
+        "Seluruh venue rekanan kami memiliki pendopo atau ballroom semi-indoor. Fasilitator kami telah tersertifikasi untuk menjalankan contingency plan berupa indoor dynamic games berenergi tinggi tanpa mengurangi esensi pembelajaran.";
+
+      populateBacaJugaSelect();
       modal?.showModal();
     });
 
-    document.getElementById('close-blog-modal-btn')?.addEventListener('click', () => modal?.close());
-    document.getElementById('cancel-blog-btn')?.addEventListener('click', () => modal?.close());
+    document
+      .getElementById("close-blog-modal-btn")
+      ?.addEventListener("click", () => modal?.close());
+    document
+      .getElementById("cancel-blog-btn")
+      ?.addEventListener("click", () => modal?.close());
 
-    form?.addEventListener('submit', async (e) => {
+    // =========================================================================
+    // FEATURE: IMPORT FILE WORD (.DOCX) DAN MARKDOWN (.MD) AUTOMATIC PARSER
+    // =========================================================================
+    btnImport?.addEventListener("click", () => importFileInput?.click());
+    bannerImportBtn?.addEventListener("click", () => importFileInput?.click());
+
+    importFileInput?.addEventListener("change", async () => {
+      const file = importFileInput.files?.[0];
+      if (!file) return;
+
+      const fileName = file.name;
+      const ext = fileName.split(".").pop()?.toLowerCase();
+
+      try {
+        if (ext === "docx" || ext === "doc") {
+          // Parse DOCX via Mammoth
+          const reader = new FileReader();
+          reader.onload = async (e) => {
+            const arrayBuffer = e.target?.result as ArrayBuffer;
+            const mammoth = (window as any).mammoth;
+            if (!mammoth) {
+              alert(
+                "Pustaka Mammoth belum siap, silakan refresh halaman dan coba kembali.",
+              );
+              return;
+            }
+            try {
+              const result = await mammoth.convertToMarkdown({ arrayBuffer });
+              const markdown = result.value || "";
+              processImportedContent(markdown, fileName);
+            } catch (err) {
+              console.error("Docx parse error:", err);
+              alert("Gagal membaca file Word: " + (err as any).message);
+            }
+          };
+          reader.readAsArrayBuffer(file);
+        } else if (ext === "md" || ext === "markdown" || ext === "txt") {
+          // Parse Markdown text
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const text = (e.target?.result as string) || "";
+            processImportedContent(text, fileName);
+          };
+          reader.readAsText(file);
+        } else {
+          alert(
+            "Format file tidak didukung. Harap gunakan file Word (.docx) atau Markdown (.md).",
+          );
+        }
+      } catch (err) {
+        console.error("Import error:", err);
+        alert("Terjadi kesalahan saat mengimpor file.");
+      } finally {
+        importFileInput.value = "";
+      }
+    });
+
+    function processImportedContent(content: string, fileName: string) {
+      let title = "";
+      let slug = "";
+      let category = "Panduan Outbound";
+      let excerpt = "";
+      let answerFirst = "";
+      let thumbnailUrl = "/images/hero-bromo-sunrise.webp";
+      let status = "published";
+      let faq1Q = "";
+      let faq1A = "";
+      let faq2Q = "";
+      let faq2A = "";
+      let faq3Q = "";
+      let faq3A = "";
+      let body = content;
+
+      // 1. Check Frontmatter (YAML --- ... ---)
+      if (content.startsWith("---")) {
+        const parts = content.split("---");
+        if (parts.length >= 3) {
+          const fm = parts[1];
+          body = parts.slice(2).join("---").trim();
+
+          const lines = fm.split("\n");
+          lines.forEach((line) => {
+            const colonIdx = line.indexOf(":");
+            if (colonIdx !== -1) {
+              const key = line.substring(0, colonIdx).trim().toLowerCase();
+              const val = line
+                .substring(colonIdx + 1)
+                .trim()
+                .replace(/^['"]|['"]$/g, "");
+              if (key === "title") title = val;
+              else if (key === "slug") slug = val;
+              else if (key === "category") category = val;
+              else if (key === "excerpt") excerpt = val;
+              else if (key === "answerfirst" || key === "answer_first")
+                answerFirst = val;
+              else if (
+                key === "thumbnail" ||
+                key === "thumbnailurl" ||
+                key === "image"
+              )
+                thumbnailUrl = val;
+              else if (key === "status") status = val;
+              else if (
+                key === "faq1_question" ||
+                key === "faq1_q" ||
+                key === "faq1_tanya" ||
+                key === "faq1_pertanyaan"
+              )
+                faq1Q = val;
+              else if (
+                key === "faq1_answer" ||
+                key === "faq1_a" ||
+                key === "faq1_jawab" ||
+                key === "faq1_jawaban"
+              )
+                faq1A = val;
+              else if (
+                key === "faq2_question" ||
+                key === "faq2_q" ||
+                key === "faq2_tanya" ||
+                key === "faq2_pertanyaan"
+              )
+                faq2Q = val;
+              else if (
+                key === "faq2_answer" ||
+                key === "faq2_a" ||
+                key === "faq2_jawab" ||
+                key === "faq2_jawaban"
+              )
+                faq2A = val;
+              else if (
+                key === "faq3_question" ||
+                key === "faq3_q" ||
+                key === "faq3_tanya" ||
+                key === "faq3_pertanyaan"
+              )
+                faq3Q = val;
+              else if (
+                key === "faq3_answer" ||
+                key === "faq3_a" ||
+                key === "faq3_jawab" ||
+                key === "faq3_jawaban"
+              )
+                faq3A = val;
+            }
+          });
+        }
+      }
+
+      // 2. Parse inline labels (often found in Word files) like "JUDUL: ...", "KATEGORI: ...", etc.
+      const lines = body.split("\n");
+      const cleanBodyLines: string[] = [];
+      const metaPattern =
+        /^([_*#\s]*)(judul|title|kategori|category|slug|url|permalink|ringkasan|excerpt|summary|answer[-_]?first|jawaban|thumbnail|gambar|sampul|image|status|faq\s*1\s*(?:tanya|q|pertanyaan|jawab|a|jawaban)|faq\s*2\s*(?:tanya|q|pertanyaan|jawab|a|jawaban)|faq\s*3\s*(?:tanya|q|pertanyaan|jawab|a|jawaban))(?:(?:\s*\(?[^):]*\)?)|(?:\s*box))?([_*#\s]*[:=])(.*)$/i;
+
+      for (let i = 0; i < lines.length; i++) {
+        const rawLine = lines[i];
+        // Unescape backslash escapes from Word/Mammoth (e.g. \-, \(, \))
+        const unescaped = rawLine.trim().replace(/\\([()[\]\-_*~`.\\])/g, "$1");
+        const m = unescaped.match(metaPattern);
+
+        if (m) {
+          const rawKey = m[2].toLowerCase().replace(/[-_\s]/g, "");
+          const rawVal = m[4];
+          const cleanVal = rawVal
+            .replace(/^[_*\s:=]+/, "")
+            .replace(/[_*\s]+$/, "")
+            .replace(/\\([()[\]\-_*~`.\\])/g, "$1")
+            .trim();
+
+          if ((rawKey === "judul" || rawKey === "title") && !title) {
+            title = cleanVal;
+          } else if (rawKey === "kategori" || rawKey === "category") {
+            category = cleanVal;
+          } else if (
+            (rawKey === "slug" || rawKey === "url" || rawKey === "permalink") &&
+            !slug
+          ) {
+            slug = cleanVal;
+          } else if (
+            rawKey === "ringkasan" ||
+            rawKey === "excerpt" ||
+            rawKey === "summary"
+          ) {
+            if (!excerpt) excerpt = cleanVal;
+          } else if (rawKey === "answerfirst" || rawKey === "jawaban") {
+            if (!answerFirst) answerFirst = cleanVal;
+          } else if (
+            rawKey === "thumbnail" ||
+            rawKey === "gambar" ||
+            rawKey === "sampul" ||
+            rawKey === "image"
+          ) {
+            if (cleanVal) thumbnailUrl = cleanVal;
+          } else if (rawKey === "status") {
+            if (cleanVal) status = cleanVal.toLowerCase();
+          } else if (
+            rawKey.includes("faq1") &&
+            (rawKey.includes("tanya") ||
+              rawKey.includes("q") ||
+              rawKey.includes("pertanyaan"))
+          ) {
+            faq1Q = cleanVal;
+          } else if (
+            rawKey.includes("faq1") &&
+            (rawKey.includes("jawab") ||
+              rawKey.includes("a") ||
+              rawKey.includes("jawaban"))
+          ) {
+            faq1A = cleanVal;
+          } else if (
+            rawKey.includes("faq2") &&
+            (rawKey.includes("tanya") ||
+              rawKey.includes("q") ||
+              rawKey.includes("pertanyaan"))
+          ) {
+            faq2Q = cleanVal;
+          } else if (
+            rawKey.includes("faq2") &&
+            (rawKey.includes("jawab") ||
+              rawKey.includes("a") ||
+              rawKey.includes("jawaban"))
+          ) {
+            faq2A = cleanVal;
+          } else if (
+            rawKey.includes("faq3") &&
+            (rawKey.includes("tanya") ||
+              rawKey.includes("q") ||
+              rawKey.includes("pertanyaan"))
+          ) {
+            faq3Q = cleanVal;
+          } else if (
+            rawKey.includes("faq3") &&
+            (rawKey.includes("jawab") ||
+              rawKey.includes("a") ||
+              rawKey.includes("jawaban"))
+          ) {
+            faq3A = cleanVal;
+          }
+          // Metadata line successfully extracted: DO NOT add to body!
+          continue;
+        }
+
+        // Safety check: if line starts with any metadata indicator after stripping markdown syntax, discard it
+        const strippedPrefix = unescaped.replace(/^[_*#\s]+/, "").toLowerCase();
+        if (
+          /^(?:judul|title|kategori|category|slug|url|permalink|ringkasan|excerpt|summary|answer[-_]?first|jawaban|thumbnail|gambar|sampul|image|status|faq\s*\d+\s*(?:tanya|jawab|q|a|pertanyaan|jawaban))\s*(\([^)]*\))?\s*[:=]/i.test(
+            strippedPrefix,
+          )
+        ) {
+          continue;
+        }
+
+        // Clean backslash escapes in regular body line for pleasant editing
+        const cleanBodyLine = rawLine.replace(/\\([()[\]\-_*~`.\\])/g, "$1");
+        cleanBodyLines.push(cleanBodyLine);
+      }
+
+      body = cleanBodyLines.join("\n").trim();
+
+      // If title not found via label, use the first markdown # Heading
+      if (!title) {
+        const hMatch = body.match(/^#\s+(.+)$/m);
+        if (hMatch) {
+          title = hMatch[1].trim();
+          body = body.replace(/^#\s+(.+)$/m, "").trim();
+        }
+      }
+
+      // If still no title, use filename without extension
+      if (!title) {
+        title = fileName.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ");
+        title = title.charAt(0).toUpperCase() + title.slice(1);
+      }
+
+      // If no slug, generate slug from title
+      if (!slug) {
+        slug = title
+          .toLowerCase()
+          .replace(/[^\w\s-]/g, "")
+          .replace(/\s+/g, "-");
+      }
+
+      // If no excerpt, grab the first non-empty paragraph
+      if (!excerpt) {
+        const paragraphs = body
+          .split(/\n\n+/)
+          .filter((p) => !p.startsWith("#") && p.trim().length > 10);
+        if (paragraphs.length > 0) {
+          excerpt =
+            paragraphs[0]
+              .replace(/[*_#\[\]]/g, "")
+              .trim()
+              .substring(0, 160) + "...";
+        } else {
+          excerpt =
+            title +
+            " - Panduan lengkap kegiatan outbound dan gathering di Batu Malang.";
+        }
+      }
+
+      // Populate form
+      (document.getElementById("blog-idx") as HTMLInputElement).value = "-1";
+      (document.getElementById("b-title") as HTMLInputElement).value = title;
+      (document.getElementById("b-slug") as HTMLInputElement).value = slug;
+      (document.getElementById("b-category") as HTMLSelectElement).value =
+        category;
+      (document.getElementById("b-excerpt") as HTMLTextAreaElement).value =
+        excerpt;
+      (document.getElementById("b-answer-first") as HTMLTextAreaElement).value =
+        answerFirst;
+      (document.getElementById("b-body") as HTMLTextAreaElement).value = body;
+      (document.getElementById("b-status") as HTMLSelectElement).value =
+        status || "published";
+
+      const thumbInp = document.getElementById(
+        "b-thumb",
+      ) as HTMLInputElement | null;
+      const thumbPrev = document.getElementById(
+        "b-thumb-preview",
+      ) as HTMLImageElement | null;
+      if (thumbInp) thumbInp.value = thumbnailUrl;
+      if (thumbPrev) thumbPrev.src = thumbnailUrl;
+
+      // Populate FAQs from imported content or quality defaults
+      const q1El = document.getElementById(
+        "b-faq-q1",
+      ) as HTMLInputElement | null;
+      const a1El = document.getElementById(
+        "b-faq-a1",
+      ) as HTMLTextAreaElement | null;
+      const q2El = document.getElementById(
+        "b-faq-q2",
+      ) as HTMLInputElement | null;
+      const a2El = document.getElementById(
+        "b-faq-a2",
+      ) as HTMLTextAreaElement | null;
+      const q3El = document.getElementById(
+        "b-faq-q3",
+      ) as HTMLInputElement | null;
+      const a3El = document.getElementById(
+        "b-faq-a3",
+      ) as HTMLTextAreaElement | null;
+
+      if (q1El)
+        q1El.value =
+          faq1Q ||
+          "Berapa jumlah minimum dan maksimum peserta untuk gathering di Provider Outbound?";
+      if (a1El)
+        a1El.value =
+          faq1A ||
+          "Layanan kami fleksibel mulai dari rombongan skala kecil 20 peserta, medium 50-100 orang, hingga mega-gathering korporasi di atas 500 orang dengan manajemen logistik profesional.";
+      if (q2El)
+        q2El.value =
+          faq2Q ||
+          "Apakah paket outbound Provider Outbound sudah mencakup transportasi dan akomodasi all-in?";
+      if (a2El)
+        a2El.value =
+          faq2A ||
+          "Ya, kami menyediakan paket lengkap All-In mulai dari bus pariwisata eksekutif, rekomendasi hotel/resort/glamping, katering prasmanan, fasilitator berlisensi BNSP, sound system, perizinan, hingga dokumentasi foto dan video drone.";
+      if (q3El)
+        q3El.value =
+          faq3Q ||
+          "Bagaimana rencana cadangan jika cuaca mendadak hujan saat sesi outdoor?";
+      if (a3El)
+        a3El.value =
+          faq3A ||
+          "Seluruh venue rekanan kami memiliki pendopo atau ballroom semi-indoor. Fasilitator kami telah tersertifikasi untuk menjalankan contingency plan berupa indoor dynamic games berenergi tinggi tanpa mengurangi esensi pembelajaran.";
+
+      populateBacaJugaSelect();
+
+      modal?.showModal();
+
+      if (alertBox) {
+        alertBox.className =
+          "p-3 rounded-lg text-xs font-bold bg-emerald-950 text-emerald-200 border border-emerald-500 block";
+        alertBox.textContent = `✓ Dokumen "${fileName}" berhasil diimpor! Data otomatis terisi, silakan tinjau dan klik Simpan Artikel.`;
+        setTimeout(() => alertBox.classList.add("hidden"), 4000);
+      }
+
+      (window as any).showAdminNotification?.(
+        "File Berhasil Diimpor!",
+        `Artikel "${title}" telah diekstrak dari ${fileName}. Klik Simpan Artikel untuk mempublikasikan.`,
+      );
+    }
+
+    form?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const list = getPosts();
-      const idx = Number((document.getElementById('blog-idx') as HTMLInputElement).value);
-      const title = (document.getElementById('b-title') as HTMLInputElement).value;
+      const idx = Number(
+        (document.getElementById("blog-idx") as HTMLInputElement).value,
+      );
+      const title = (document.getElementById("b-title") as HTMLInputElement)
+        .value;
 
       const confirmed = await (window as any).showAdminConfirm?.({
-        title: idx >= 0 ? 'Konfirmasi Simpan Artikel' : 'Konfirmasi Publikasi Artikel',
-        message: idx >= 0 
-          ? `Apakah Anda yakin ingin menyimpan perubahan pada artikel "${title}"?`
-          : `Apakah Anda yakin ingin menambahkan artikel baru "${title}"?`,
-        type: 'save',
-        confirmText: idx >= 0 ? 'Ya, Simpan Perubahan' : 'Ya, Tambah Artikel'
+        title:
+          idx >= 0
+            ? "Konfirmasi Simpan Artikel"
+            : "Konfirmasi Publikasi Artikel",
+        message:
+          idx >= 0
+            ? `Apakah Anda yakin ingin menyimpan perubahan pada artikel "${title}"?`
+            : `Apakah Anda yakin ingin menambahkan artikel baru "${title}"?`,
+        type: "save",
+        confirmText: idx >= 0 ? "Ya, Simpan Perubahan" : "Ya, Tambah Artikel",
       });
       if (confirmed === false) return;
 
-      const slug = (document.getElementById('b-slug') as HTMLInputElement).value;
-      const category = (document.getElementById('b-category') as HTMLSelectElement).value;
-      const answerFirst = (document.getElementById('b-answer-first') as HTMLTextAreaElement).value;
-      const excerpt = (document.getElementById('b-excerpt') as HTMLTextAreaElement).value;
-      const body = (document.getElementById('b-body') as HTMLTextAreaElement).value;
-      const status = (document.getElementById('b-status') as HTMLSelectElement).value;
-      const thumbnailUrl = (document.getElementById('b-thumb') as HTMLInputElement)?.value || '/images/hero-bromo-sunrise.webp';
+      const slug = (document.getElementById("b-slug") as HTMLInputElement)
+        .value;
+      const category = (
+        document.getElementById("b-category") as HTMLSelectElement
+      ).value;
+      const answerFirst = (
+        document.getElementById("b-answer-first") as HTMLTextAreaElement
+      ).value;
+      const excerpt = (
+        document.getElementById("b-excerpt") as HTMLTextAreaElement
+      ).value;
+      const body = (document.getElementById("b-body") as HTMLTextAreaElement)
+        .value;
+      const status = (document.getElementById("b-status") as HTMLSelectElement)
+        .value;
+      const thumbnailUrl =
+        (document.getElementById("b-thumb") as HTMLInputElement)?.value ||
+        "/images/hero-bromo-sunrise.webp";
+
+      // 3 FAQs Collection
+      const faqs: { question: string; answer: string }[] = [];
+      const q1 = (
+        document.getElementById("b-faq-q1") as HTMLInputElement
+      )?.value.trim();
+      const a1 = (
+        document.getElementById("b-faq-a1") as HTMLTextAreaElement
+      )?.value.trim();
+      if (q1 && a1) faqs.push({ question: q1, answer: a1 });
+
+      const q2 = (
+        document.getElementById("b-faq-q2") as HTMLInputElement
+      )?.value.trim();
+      const a2 = (
+        document.getElementById("b-faq-a2") as HTMLTextAreaElement
+      )?.value.trim();
+      if (q2 && a2) faqs.push({ question: q2, answer: a2 });
+
+      const q3 = (
+        document.getElementById("b-faq-q3") as HTMLInputElement
+      )?.value.trim();
+      const a3 = (
+        document.getElementById("b-faq-a3") as HTMLTextAreaElement
+      )?.value.trim();
+      if (q3 && a3) faqs.push({ question: q3, answer: a3 });
 
       let savedItem: any;
       if (idx >= 0) {
-        list[idx] = { ...list[idx], title, slug, category, answerFirst, excerpt, body, status, thumbnailUrl };
+        list[idx] = {
+          ...list[idx],
+          title,
+          slug,
+          category,
+          answerFirst,
+          excerpt,
+          body,
+          status,
+          thumbnailUrl,
+          faqs,
+        };
         savedItem = list[idx];
       } else {
         savedItem = {
-          id: 'post-' + Date.now(),
+          id: "post-" + Date.now(),
           title,
           slug,
           excerpt,
           body,
           category,
-          authorName: 'Arby Ardiansyah',
-          authorAvatar: '/images/author-artikel/author-artikel-arby-ardiansyah.webp',
-          authorBio: 'Lead Outbound Consultant & Fasilitator Tersertifikasi BNSP di Batu Malang.',
+          authorName: "Arby Ardiansyah",
+          authorAvatar:
+            "/images/author-artikel/author-artikel-arby-ardiansyah-fix.webp",
+          authorBio:
+            "Lead Outbound Consultant & Fasilitator Tersertifikasi BNSP di Batu Malang.",
           thumbnailUrl,
           imageAlt: title,
           seoTitle: `${title} | Provider Outbound`,
           seoDescription: excerpt,
           canonicalUrl: `https://provideroutbound.web.id/blog/${slug}`,
-          publishedAt: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
-          readingTimeMinutes: Math.max(1, Math.ceil(body.split(' ').length / 200)),
+          publishedAt: new Date().toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }),
+          readingTimeMinutes: Math.max(
+            1,
+            Math.ceil(body.split(" ").length / 200),
+          ),
           answerFirst,
-          status
+          status,
+          faqs,
         };
         list.unshift(savedItem);
       }
@@ -389,14 +1258,16 @@ import { BLOG_POSTS } from '../../data/defaultContent';
       syncBlogPostToSupabase(savedItem);
 
       if (alertBox) {
-        alertBox.className = 'p-3 rounded-lg text-xs font-bold bg-emerald-950 text-emerald-200 border border-emerald-500 block';
-        alertBox.textContent = '✓ Artikel berhasil disimpan ke Front-End & Supabase!';
-        setTimeout(() => alertBox.classList.add('hidden'), 2500);
+        alertBox.className =
+          "p-3 rounded-lg text-xs font-bold bg-emerald-950 text-emerald-200 border border-emerald-500 block";
+        alertBox.textContent =
+          "✓ Artikel berhasil disimpan ke Front-End & Supabase!";
+        setTimeout(() => alertBox.classList.add("hidden"), 2500);
       }
 
       (window as any).showAdminNotification?.(
-        'Artikel Berhasil Disimpan!',
-        `Artikel "${savedItem.title}" berhasil disimpan dan disinkronkan ke Supabase.`
+        "Artikel Berhasil Disimpan!",
+        `Artikel "${savedItem.title}" berhasil disimpan dan langsung dapat dilihat di /blog/${savedItem.slug}.`,
       );
     });
   </script>

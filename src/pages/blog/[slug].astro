@@ -2,9 +2,31 @@
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { BLOG_POSTS } from '../../data/defaultContent';
 import type { BlogPostItem } from '../../data/defaultContent';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export function getStaticPaths() {
-  return BLOG_POSTS.map((post) => ({
+  const allPosts = [...BLOG_POSTS];
+  try {
+    const customFilePath = path.resolve('src/data/custom_blog_posts.json');
+    if (fs.existsSync(customFilePath)) {
+      const raw = fs.readFileSync(customFilePath, 'utf-8');
+      const customList = JSON.parse(raw);
+      if (Array.isArray(customList)) {
+        const existingSlugs = new Set(allPosts.map((p) => p.slug));
+        for (const post of customList) {
+          if (post && post.slug && !existingSlugs.has(post.slug)) {
+            allPosts.push(post);
+            existingSlugs.add(post.slug);
+          }
+        }
+      }
+    }
+  } catch (e) {
+    console.error('Error reading custom_blog_posts.json in getStaticPaths:', e);
+  }
+
+  return allPosts.map((post) => ({
     params: { slug: post.slug },
     props: { article: post },
   }));

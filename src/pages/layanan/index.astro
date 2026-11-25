@@ -95,10 +95,10 @@ const breadcrumbs = [
               </div>
             </div>
 
-            <div class="pt-4 flex items-center gap-4">
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-3 sm:gap-4 w-full">
               <a
                 href={`/layanan/${service.slug}`}
-                class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-amber-500 hover:bg-amber-400 text-stone-950 font-heading font-black text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-all"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-amber-500 hover:bg-amber-400 text-stone-950 font-heading font-black text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-all text-center"
               >
                 <span>Detail Layanan</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -107,7 +107,7 @@ const breadcrumbs = [
               </a>
               <a
                 href={`/paket/${service.slug === 'outbound-perusahaan' ? 'perusahaan' : service.slug}`}
-                class="inline-flex items-center gap-2 px-4 py-3 rounded-md bg-stone-900/70 hover:bg-stone-800 text-rose-200 hover:text-amber-300 font-heading font-bold text-xs uppercase tracking-wider border border-rose-700/40 transition-all"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-stone-900/70 hover:bg-stone-800 text-rose-200 hover:text-amber-300 font-heading font-bold text-xs uppercase tracking-wider border border-rose-700/40 transition-all text-center"
               >
                 <span>Lihat 4 Paket</span>
               </a>

@@ -54,14 +54,51 @@ const previewItems = GALLERY_ITEMS.slice(0, 6);
   </div>
 </section>
 
-<!-- LIGHTBOX MODAL (MATCHING REFERENCE DESIGN) -->
+<!-- LIGHTBOX MODAL (CENTERED VERTICALLY & HORIZONTALLY WITH PREV/NEXT ARROWS) -->
 <div aria-hidden="true" aria-modal="true" class="lightbox-modal" id="galleryLightbox" role="dialog">
-  <div class="lightbox-content-box">
-    <button aria-label="Tutup preview gambar" class="lightbox-close-btn" id="lightboxClose" type="button">
-      &times;
+  <div class="relative w-full max-w-4xl max-h-[92vh] rounded-2xl bg-[#280104] border border-rose-600/50 p-3 sm:p-6 shadow-2xl overflow-hidden flex flex-col items-center m-auto text-white">
+    
+    <!-- Close button -->
+    <button aria-label="Tutup preview gambar" class="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-10 h-10 rounded-full bg-stone-950/85 hover:bg-amber-500 hover:text-stone-950 text-white border border-rose-500/40 flex items-center justify-center transition-all focus:outline-none shadow-lg active:scale-95" id="lightboxClose" type="button">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+      </svg>
     </button>
-    <img alt="" class="lightbox-img" id="lightboxImg" src="" />
-    <p class="lightbox-caption" id="lightboxCaption"></p>
+
+    <!-- Navigation buttons (Panah Kiri & Kanan untuk berpindah gambar) -->
+    <button
+      id="homepage-lightbox-prev"
+      type="button"
+      class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-stone-950/90 hover:bg-amber-500 hover:text-stone-950 text-white border border-rose-500/50 flex items-center justify-center transition-all focus:outline-none shadow-2xl active:scale-95"
+      aria-label="Foto sebelumnya"
+    >
+      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <button
+      id="homepage-lightbox-next"
+      type="button"
+      class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-stone-950/90 hover:bg-amber-500 hover:text-stone-950 text-white border border-rose-500/50 flex items-center justify-center transition-all focus:outline-none shadow-2xl active:scale-95"
+      aria-label="Foto berikutnya"
+    >
+      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <!-- Centered Image Container -->
+    <div class="w-full flex-1 max-h-[58vh] sm:max-h-[66vh] flex items-center justify-center overflow-hidden rounded-xl bg-black/60 p-1">
+      <img alt="" class="max-w-full max-h-[56vh] sm:max-h-[64vh] object-contain rounded-lg transition-all duration-200" id="lightboxImg" src="" />
+    </div>
+
+    <!-- Caption & Counter -->
+    <div class="w-full mt-3 sm:mt-4 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2 px-2">
+      <p class="lightbox-caption text-xs sm:text-sm font-semibold text-rose-100 flex-1 truncate" id="lightboxCaption"></p>
+      <div id="homepage-lightbox-counter" class="text-xs font-bold text-amber-400 bg-amber-500/15 px-3 py-1 rounded-full border border-amber-400/30 shrink-0"></div>
+    </div>
+
   </div>
 </div>
 
@@ -70,26 +107,46 @@ const previewItems = GALLERY_ITEMS.slice(0, 6);
     var lightbox = document.getElementById('galleryLightbox');
     var lightboxImg = document.getElementById('lightboxImg');
     var lightboxCaption = document.getElementById('lightboxCaption');
+    var lightboxCounter = document.getElementById('homepage-lightbox-counter');
     var lightboxClose = document.getElementById('lightboxClose');
+    var prevBtn = document.getElementById('homepage-lightbox-prev');
+    var nextBtn = document.getElementById('homepage-lightbox-next');
+
+    var currentPreviewIdx = 0;
+
+    function getItems() {
+      return document.querySelectorAll('#homepage-gallery-grid .gallery-item');
+    }
+
+    function showItem(idx) {
+      var items = getItems();
+      if (!items || items.length === 0) return;
+      currentPreviewIdx = (idx + items.length) % items.length;
+      var card = items[currentPreviewIdx];
+      var img = card.querySelector('img');
+      var caption = card.getAttribute('data-caption') ||
+        (card.querySelector('.gallery-item-caption') ? card.querySelector('.gallery-item-caption').textContent.trim() : '') ||
+        (img ? img.alt : '');
+
+      if (img && lightbox && lightboxImg) {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || caption || '';
+        if (lightboxCaption) {
+          lightboxCaption.textContent = caption || '';
+        }
+        if (lightboxCounter) {
+          lightboxCounter.textContent = (currentPreviewIdx + 1) + ' / ' + items.length;
+        }
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+      }
+    }
 
     function bindPreviewClicks() {
-      var galleryItems = document.querySelectorAll('#homepage-gallery-grid .gallery-item');
-      galleryItems.forEach(function(card) {
+      var galleryItems = getItems();
+      galleryItems.forEach(function(card, index) {
         card.onclick = function() {
-          var img = this.querySelector('img');
-          var caption = this.getAttribute('data-caption') ||
-            (this.querySelector('.gallery-item-caption') ? this.querySelector('.gallery-item-caption').textContent.trim() : '') ||
-            (img ? img.alt : '');
-
-          if (img && lightbox && lightboxImg) {
-            lightboxImg.src = img.src;
-            lightboxImg.alt = img.alt || caption || '';
-            if (lightboxCaption) {
-              lightboxCaption.textContent = caption || '';
-            }
-            lightbox.classList.add('active');
-            lightbox.setAttribute('aria-hidden', 'false');
-          }
+          showItem(index);
         };
 
         card.onkeydown = function(e) {
@@ -183,11 +240,48 @@ const previewItems = GALLERY_ITEMS.slice(0, 6);
         if (e.target === lightbox) closeLightbox();
       };
     }
+
+    if (prevBtn) {
+      prevBtn.onclick = function(e) {
+        e.stopPropagation();
+        showItem(currentPreviewIdx - 1);
+      };
+    }
+    if (nextBtn) {
+      nextBtn.onclick = function(e) {
+        e.stopPropagation();
+        showItem(currentPreviewIdx + 1);
+      };
+    }
+
     window.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && lightbox && lightbox.classList.contains('active')) {
-        closeLightbox();
+      if (lightbox && lightbox.classList.contains('active')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showItem(currentPreviewIdx - 1);
+        if (e.key === 'ArrowRight') showItem(currentPreviewIdx + 1);
       }
     });
+
+    // Touch Swipe Navigation for Mobile
+    var touchStartX = 0;
+    var touchEndX = 0;
+    if (lightbox) {
+      lightbox.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      lightbox.addEventListener('touchend', function(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        var diff = touchEndX - touchStartX;
+        if (Math.abs(diff) > 45) {
+          if (diff > 0) {
+            showItem(currentPreviewIdx - 1);
+          } else {
+            showItem(currentPreviewIdx + 1);
+          }
+        }
+      }, { passive: true });
+    }
   })();
 </script>
 

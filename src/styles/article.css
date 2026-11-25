@@ -701,7 +701,7 @@
   line-height: 1.55;
 }
 
-/* Share Buttons */
+/* Share Buttons: Solid Brand Colors From The Start */
 .share-section {
   display: flex;
   align-items: center;
@@ -719,76 +719,128 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-right: 6px;
+  margin-right: 4px;
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+@media (min-width: 640px) {
+  .share-section .label {
+    width: auto;
+    margin-bottom: 0;
+    margin-right: 6px;
+  }
 }
 
 .share-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 6px;
-  border: 1px solid rgba(225, 29, 72, 0.4);
-  background: rgba(72, 3, 8, 0.8);
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 8px;
   font-size: 0.82rem;
-  font-weight: 700;
-  color: #FFFFFF;
+  font-weight: 800;
+  color: #FFFFFF !important;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  border: 1px solid transparent;
+  user-select: none;
 }
 
-.share-btn:hover {
-  transform: translateY(-1px);
-  border-color: var(--accent-gold);
-  color: var(--accent-gold);
+.share-btn i {
+  font-size: 0.95rem;
+  color: #FFFFFF !important;
 }
 
+/* WhatsApp: Solid Emerald Green #25D366 */
+.share-btn.whatsapp {
+  background: #25D366 !important;
+  border-color: #1EBE5D !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+}
 .share-btn.whatsapp:hover {
-  background: #22C55E;
-  color: #FFFFFF;
-  border-color: #22C55E;
+  background: #1EBE5D !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.5);
 }
 
+/* Facebook: Solid Blue #1877F2 */
+.share-btn.facebook {
+  background: #1877F2 !important;
+  border-color: #1466D2 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(24, 119, 242, 0.35);
+}
 .share-btn.facebook:hover {
-  background: #1877F2;
-  color: #FFFFFF;
-  border-color: #1877F2;
+  background: #1466D2 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(24, 119, 242, 0.5);
 }
 
+/* Twitter / X: Solid Dark #000000 */
+.share-btn.twitter {
+  background: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
 .share-btn.twitter:hover {
-  background: #0F1419;
-  color: #FFFFFF;
-  border-color: #0F1419;
+  background: #1A1A1A !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
 }
 
+/* LinkedIn: Solid Professional Blue #0A66C2 */
+.share-btn.linkedin {
+  background: #0A66C2 !important;
+  border-color: #08529D !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(10, 102, 194, 0.35);
+}
 .share-btn.linkedin:hover {
-  background: #0A66C2;
-  color: #FFFFFF;
-  border-color: #0A66C2;
+  background: #08529D !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(10, 102, 194, 0.5);
 }
 
+/* Salin Link: Solid Rose / Maroon Crimson #E11D48 */
+.share-btn.copy {
+  background: #E11D48 !important;
+  border-color: #BE123C !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+}
 .share-btn.copy:hover {
-  background: var(--primary);
-  color: #FFFFFF;
-  border-color: var(--primary);
+  background: #BE123C !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(225, 29, 72, 0.5);
 }
 
 /* =============================================
    SIDEBAR STYLES (STICKY BEHAVIOR)
    Keeps "Artikel Terkait" and all widgets pinned
-   when scrolling down through long articles.
+   when scrolling down through long articles so there
+   is no empty space ("nge stuck").
+   Semua card tampil utuh tanpa inner scrollbar.
    ============================================= */
 .article-sidebar {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  max-height: none !important;
+  overflow: visible !important;
 }
 
 @media (min-width: 1024px) {
   .article-sidebar {
-    position: sticky;
-    top: 96px;
-    align-self: start;
+    position: sticky !important;
+    top: 80px !important;
+    align-self: start !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
 }
 
