@@ -635,7 +635,7 @@ import { BLOG_POSTS } from "../../data/defaultContent";
         )
         .join("");
 
-      document.querySelectorAll<HTMLButtonElement>('.edit-b-btn').forEach(btn => {
+      document.querySelectorAll<HTMLButtonElement>('.edit-b-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.idx);
           const item = list[idx];
@@ -651,12 +651,24 @@ import { BLOG_POSTS } from "../../data/defaultContent";
 
             // Populate FAQs
             const faqs = item.faqs || [];
-            (document.getElementById('b-faq-q1') as HTMLInputElement).value = faqs[0]?.question || 'Berapa jumlah minimum dan maksimum peserta untuk gathering di Provider Outbound?';
-            (document.getElementById('b-faq-a1') as HTMLTextAreaElement).value = faqs[0]?.answer || 'Layanan kami fleksibel mulai dari rombongan skala kecil 20 peserta, medium 50-100 orang, hingga mega-gathering korporasi di atas 500 orang dengan manajemen logistik profesional.';
-            (document.getElementById('b-faq-q2') as HTMLInputElement).value = faqs[1]?.question || 'Apakah paket outbound Provider Outbound sudah mencakup transportasi dan akomodasi all-in?';
-            (document.getElementById('b-faq-a2') as HTMLTextAreaElement).value = faqs[1]?.answer || 'Ya, kami menyediakan paket lengkap All-In mulai dari bus pariwisata eksekutif, rekomendasi hotel/resort/glamping, katering prasmanan, fasilitator berlisensi BNSP, sound system, perizinan, hingga dokumentasi foto dan video drone.';
-            (document.getElementById('b-faq-q3') as HTMLInputElement).value = faqs[2]?.question || 'Bagaimana rencana cadangan jika cuaca mendadak hujan saat sesi outdoor?';
-            (document.getElementById('b-faq-a3') as HTMLTextAreaElement).value = faqs[2]?.answer || 'Seluruh venue rekanan kami memiliki pendopo atau ballroom semi-indoor. Fasilitator kami telah tersertifikasi untuk menjalankan contingency plan berupa indoor dynamic games berenergi tinggi tanpa mengurangi esensi pembelajaran.';
+            (document.getElementById('b-faq-q1') as HTMLInputElement).value =
+              faqs[0]?.question ||
+              'Berapa jumlah minimum dan maksimum peserta untuk gathering di Provider Outbound?';
+            (document.getElementById('b-faq-a1') as HTMLTextAreaElement).value =
+              faqs[0]?.answer ||
+              'Layanan kami fleksibel mulai dari rombongan skala kecil 20 peserta, medium 50-100 orang, hingga mega-gathering korporasi di atas 500 orang dengan manajemen logistik profesional.';
+            (document.getElementById('b-faq-q2') as HTMLInputElement).value =
+              faqs[1]?.question ||
+              'Apakah paket outbound Provider Outbound sudah mencakup transportasi dan akomodasi all-in?';
+            (document.getElementById('b-faq-a2') as HTMLTextAreaElement).value =
+              faqs[1]?.answer ||
+              'Ya, kami menyediakan paket lengkap All-In mulai dari bus pariwisata eksekutif, rekomendasi hotel/resort/glamping, katering prasmanan, fasilitator berlisensi BNSP, sound system, perizinan, hingga dokumentasi foto dan video drone.';
+            (document.getElementById('b-faq-q3') as HTMLInputElement).value =
+              faqs[2]?.question ||
+              'Bagaimana rencana cadangan jika cuaca mendadak hujan saat sesi outdoor?';
+            (document.getElementById('b-faq-a3') as HTMLTextAreaElement).value =
+              faqs[2]?.answer ||
+              'Seluruh venue rekanan kami memiliki pendopo atau ballroom semi-indoor. Fasilitator kami telah tersertifikasi untuk menjalankan contingency plan berupa indoor dynamic games berenergi tinggi tanpa mengurangi esensi pembelajaran.';
 
             populateBacaJugaSelect();
 
