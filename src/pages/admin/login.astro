@@ -152,19 +152,16 @@ import { SITE_INFO } from '../../data/defaultContent';
             }
           }
 
-          // Fallback verifikasi lokal jika akun Supabase belum dibuat atau offline
+          // Fallback verifikasi lokal jika akun Supabase belum dibuat atau env belum disetel
           if (!authenticated) {
-            const storedProfileRaw = localStorage.getItem('vo_admin_profile');
-            let expectedEmail = ADMIN_EMAIL;
-            if (storedProfileRaw) {
-              try {
-                const parsed = JSON.parse(storedProfileRaw);
-                if (parsed.email) expectedEmail = parsed.email.trim();
-              } catch {}
-            }
-            const expectedPassword = localStorage.getItem('vo_admin_password') || DEFAULT_ADMIN_PASSWORD;
+            const storedPwd = localStorage.getItem('vo_admin_password');
+            const customPwd = storedPwd && storedPwd !== 'admin123' ? storedPwd : null;
 
-            if (email.toLowerCase() === expectedEmail.toLowerCase() && password === expectedPassword) {
+            const isDefaultMatch =
+              email.toLowerCase() === ADMIN_EMAIL.toLowerCase() &&
+              password === (customPwd || DEFAULT_ADMIN_PASSWORD);
+
+            if (isDefaultMatch) {
               authenticated = true;
             }
           }
@@ -173,6 +170,11 @@ import { SITE_INFO } from '../../data/defaultContent';
             alertBox.className = 'p-3 rounded-lg text-xs font-semibold bg-red-950/90 text-red-200 border border-red-500/60 block';
             alertBox.textContent = 'Email atau kata sandi salah. Silakan periksa kembali.';
             return;
+          }
+
+          // Bersihkan sisa sandi default lama jika masih ada di localStorage
+          if (localStorage.getItem('vo_admin_password') === 'admin123') {
+            localStorage.removeItem('vo_admin_password');
           }
 
           // Set session indicator
