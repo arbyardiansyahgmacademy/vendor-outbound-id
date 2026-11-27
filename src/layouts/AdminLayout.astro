@@ -68,6 +68,19 @@ const navSections = [
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
       crossorigin="anonymous"
     />
+    <script is:inline>
+      (function () {
+        try {
+          if (localStorage.getItem('vo_admin_logged_in') !== 'true') {
+            document.documentElement.style.display = 'none';
+            window.location.replace('/admin/login');
+          }
+        } catch (e) {
+          document.documentElement.style.display = 'none';
+          window.location.replace('/admin/login');
+        }
+      })();
+    </script>
   </head>
 
   <body class="admin-body font-sans h-screen flex antialiased overflow-hidden bg-[#F4F7F6]">
@@ -339,7 +352,7 @@ const navSections = [
     </dialog>
 
     <script>
-      import { pullLatestFromSupabase } from '../lib/supabaseSync';
+      import { pullLatestFromSupabase, isSupabaseConfigured, supabase } from '../lib/supabaseSync';
 
       // ==========================================
       // Global Notification Toast (Interactive & Elegant)
@@ -509,8 +522,19 @@ const navSections = [
       pullLatestFromSupabase();
 
       // Logout handler
-      document.getElementById('admin-logout-btn')?.addEventListener('click', () => {
+      document.getElementById('admin-logout-btn')?.addEventListener('click', async (e) => {
+        e.preventDefault();
+        localStorage.removeItem('vo_admin_logged_in');
+        localStorage.removeItem('vo_admin_email');
         sessionStorage.removeItem('vo_admin_logged_in');
+        if (isSupabaseConfigured && supabase) {
+          try {
+            await supabase.auth.signOut();
+          } catch (err) {
+            console.warn('Supabase signOut error:', err);
+          }
+        }
+        window.location.replace('/admin/login');
       });
     </script>
   </body>
