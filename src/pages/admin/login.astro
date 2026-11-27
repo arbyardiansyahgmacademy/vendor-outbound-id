@@ -18,6 +18,17 @@ import { SITE_INFO } from '../../data/defaultContent';
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      input:-webkit-autofill,
+      input:-webkit-autofill:hover,
+      input:-webkit-autofill:focus,
+      input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 1000px #051F20 inset !important;
+        -webkit-text-fill-color: #DAF1DE !important;
+        caret-color: #DAF1DE !important;
+        transition: background-color 5000s ease-in-out 0s;
+      }
+    </style>
   </head>
 
   <body class="admin-login-body min-h-screen flex items-center justify-center p-4 selection:bg-[#8EB69B] selection:text-[#051F20] relative">
@@ -48,7 +59,7 @@ import { SITE_INFO } from '../../data/defaultContent';
       <div id="login-alert" class="hidden p-3 rounded-lg text-xs font-semibold"></div>
 
       <!-- Login Form -->
-      <form id="admin-login-form" class="space-y-4">
+      <form id="admin-login-form" autocomplete="off" class="space-y-4">
         <div>
           <label for="admin-email" class="block text-xs font-bold uppercase tracking-wider text-[#DAF1DE] mb-1.5">
             Email Administrator
@@ -56,11 +67,11 @@ import { SITE_INFO } from '../../data/defaultContent';
           <input
             type="email"
             id="admin-email"
-            name="email"
+            name="admin_email_manual"
             required
-            autocomplete="email"
-            placeholder="admin@provideroutbound.web.id"
-            value="admin@provideroutbound.web.id"
+            readonly
+            autocomplete="off"
+            placeholder="Masukkan email administrator"
             class="w-full px-4 py-3 rounded-lg bg-[#051F20]/90 border border-[#235347] text-[#DAF1DE] placeholder-[#8EB69B]/40 text-sm focus:outline-none focus:border-[#8EB69B] focus:ring-1 focus:ring-[#8EB69B]"
           />
         </div>
@@ -72,11 +83,11 @@ import { SITE_INFO } from '../../data/defaultContent';
           <input
             type="password"
             id="admin-password"
-            name="password"
+            name="admin_password_manual"
             required
-            autocomplete="current-password"
-            placeholder="••••••••••••"
-            value="admin123"
+            readonly
+            autocomplete="new-password"
+            placeholder="Masukkan kata sandi"
             class="w-full px-4 py-3 rounded-lg bg-[#051F20]/90 border border-[#235347] text-[#DAF1DE] placeholder-[#8EB69B]/40 text-sm focus:outline-none focus:border-[#8EB69B] focus:ring-1 focus:ring-[#8EB69B]"
           />
         </div>
@@ -100,37 +111,80 @@ import { SITE_INFO } from '../../data/defaultContent';
     <script>
       import { isSupabaseConfigured, supabase } from '../../lib/supabase';
 
+      const ADMIN_EMAIL = 'officialwisatabatumalang@gmail.com';
+      const DEFAULT_ADMIN_PASSWORD = 'TempatOutboundPalingSeru098!';
+
       const form = document.getElementById('admin-login-form') as HTMLFormElement | null;
       const alertBox = document.getElementById('login-alert');
+      const emailInput = document.getElementById('admin-email') as HTMLInputElement | null;
+      const passwordInput = document.getElementById('admin-password') as HTMLInputElement | null;
+
+      // Cegah autofill browser agar form selalu kosong saat halaman dibuka
+      [emailInput, passwordInput].forEach((input) => {
+        if (!input) return;
+        input.value = '';
+        const unlock = () => input.removeAttribute('readonly');
+        input.addEventListener('focus', unlock, { once: true });
+        input.addEventListener('pointerdown', unlock, { once: true });
+      });
+
+      window.addEventListener('pageshow', () => {
+        if (emailInput) emailInput.value = '';
+        if (passwordInput) passwordInput.value = '';
+      });
 
       if (form && alertBox) {
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const email = (document.getElementById('admin-email') as HTMLInputElement).value;
+          const email = (document.getElementById('admin-email') as HTMLInputElement).value.trim();
           const password = (document.getElementById('admin-password') as HTMLInputElement).value;
 
-          try {
-            if (isSupabaseConfigured && supabase) {
+          let authenticated = false;
+
+          if (isSupabaseConfigured && supabase) {
+            try {
               const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-              if (error) throw error;
+              if (!error && data?.user) {
+                authenticated = true;
+              }
+            } catch (err) {
+              console.warn('Supabase auth error:', err);
             }
-
-            // Set session indicator
-            localStorage.setItem('vo_admin_logged_in', 'true');
-            localStorage.setItem('vo_admin_email', email);
-
-            alertBox.className = 'p-3 rounded-lg text-xs font-semibold bg-[#163832] text-[#DAF1DE] border border-[#8EB69B] block';
-            alertBox.textContent = 'Login berhasil! Mengalihkan ke dashboard...';
-
-            setTimeout(() => {
-              window.location.href = '/admin';
-            }, 500);
-          } catch (err: any) {
-            console.warn('Supabase auth failed or not configured, using local session for admin access');
-            localStorage.setItem('vo_admin_logged_in', 'true');
-            localStorage.setItem('vo_admin_email', email);
-            window.location.href = '/admin';
           }
+
+          // Fallback verifikasi lokal jika akun Supabase belum dibuat atau offline
+          if (!authenticated) {
+            const storedProfileRaw = localStorage.getItem('vo_admin_profile');
+            let expectedEmail = ADMIN_EMAIL;
+            if (storedProfileRaw) {
+              try {
+                const parsed = JSON.parse(storedProfileRaw);
+                if (parsed.email) expectedEmail = parsed.email.trim();
+              } catch {}
+            }
+            const expectedPassword = localStorage.getItem('vo_admin_password') || DEFAULT_ADMIN_PASSWORD;
+
+            if (email.toLowerCase() === expectedEmail.toLowerCase() && password === expectedPassword) {
+              authenticated = true;
+            }
+          }
+
+          if (!authenticated) {
+            alertBox.className = 'p-3 rounded-lg text-xs font-semibold bg-red-950/90 text-red-200 border border-red-500/60 block';
+            alertBox.textContent = 'Email atau kata sandi salah. Silakan periksa kembali.';
+            return;
+          }
+
+          // Set session indicator
+          localStorage.setItem('vo_admin_logged_in', 'true');
+          localStorage.setItem('vo_admin_email', email);
+
+          alertBox.className = 'p-3 rounded-lg text-xs font-semibold bg-[#163832] text-[#DAF1DE] border border-[#8EB69B] block';
+          alertBox.textContent = 'Login berhasil! Mengalihkan ke dashboard...';
+
+          setTimeout(() => {
+            window.location.href = '/admin';
+          }, 500);
         });
       }
     </script>
